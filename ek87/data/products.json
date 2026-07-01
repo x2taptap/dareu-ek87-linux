@@ -1,0 +1,1112 @@
+{
+ "0030": {
+  "fwtype": 0,
+  "model": "TK51A",
+  "name": "Z82",
+  "type": 1
+ },
+ "0037": {
+  "fwtype": 0,
+  "model": "Dongle",
+  "name": "USB 2.4G Receiver",
+  "type": 2
+ },
+ "0042": {
+  "fwtype": 0,
+  "model": "Dongle",
+  "name": "USB 2.4G Receiver",
+  "type": 2
+ },
+ "0043": {
+  "fwtype": 0,
+  "model": "TK51QU",
+  "name": "A104",
+  "type": 1
+ },
+ "0045": {
+  "fwtype": 0,
+  "model": "TK51G",
+  "name": "EK75",
+  "type": 1
+ },
+ "0051": {
+  "fwtype": 0,
+  "model": "TK51V",
+  "name": "A98",
+  "type": 1
+ },
+ "0056": {
+  "fwtype": 0,
+  "model": "TK51CU",
+  "name": "A87 PRO",
+  "type": 1
+ },
+ "0060": {
+  "fwtype": 0,
+  "model": "TK51CF",
+  "name": "EK87 PRO",
+  "type": 1
+ },
+ "0067": {
+  "fwtype": 4,
+  "model": "TK51WU",
+  "name": "CK98 PRO RT",
+  "type": 1
+ },
+ "0070": {
+  "fwtype": 0,
+  "model": "TK51ARGB",
+  "name": "Z82 PRO",
+  "type": 1
+ },
+ "0074": {
+  "fwtype": 0,
+  "model": "TK51QF",
+  "name": "EK106 PRO",
+  "type": 1
+ },
+ "0075": {
+  "fwtype": 4,
+  "model": "TK51QRT8K",
+  "name": "EK106 RT 8K",
+  "type": 1
+ },
+ "0078": {
+  "fwtype": 4,
+  "model": "TK52L",
+  "name": "A75 PRO",
+  "type": 1
+ },
+ "0081": {
+  "fwtype": 4,
+  "model": "TK51CU",
+  "name": "EK87 RT 8K",
+  "type": 1
+ },
+ "0083": {
+  "fwtype": 4,
+  "model": "TK52L",
+  "name": "A75 HE",
+  "type": 1
+ },
+ "0090": {
+  "fwtype": 0,
+  "model": "TK51QU",
+  "name": "EK106 PRO 8K",
+  "type": 1
+ },
+ "0091": {
+  "fwtype": 0,
+  "model": "TK51CU",
+  "name": "EK87 PRO 8K",
+  "type": 1
+ },
+ "0092": {
+  "fwtype": 6,
+  "model": "TK52K",
+  "name": "EK815 PRO",
+  "type": 1
+ },
+ "0101": {
+  "fwtype": 0,
+  "model": "TK51G",
+  "name": "EK75",
+  "type": 1
+ },
+ "0103": {
+  "fwtype": 6,
+  "model": "TK52U",
+  "name": "CK87 MAX",
+  "type": 1
+ },
+ "0105": {
+  "fwtype": 6,
+  "model": "TK51CU",
+  "name": "EK87RT WP",
+  "type": 1
+ },
+ "0106": {
+  "fwtype": 6,
+  "model": "TK51Q",
+  "name": "EK108 RT",
+  "type": 1
+ },
+ "0107": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "EK75",
+  "type": 1
+ },
+ "0112": {
+  "fwtype": 7,
+  "model": "Dongle",
+  "name": "USB 2.4G Receiver",
+  "type": 2
+ },
+ "0113": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "VICTOR HE",
+  "type": 1
+ },
+ "0115": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "EK75",
+  "type": 1
+ },
+ "0117": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0119": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0123": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0124": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "CK75 PRO",
+  "type": 1
+ },
+ "0126": {
+  "fwtype": 6,
+  "model": "TK52W",
+  "name": "影刃",
+  "type": 1
+ },
+ "0127": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0129": {
+  "fwtype": 6,
+  "model": "TK51D",
+  "name": "CK75",
+  "type": 1
+ },
+ "0131": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "EK75",
+  "type": 1
+ },
+ "0132": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "EK75",
+  "type": 1
+ },
+ "0136": {
+  "fwtype": 6,
+  "model": "TK51V",
+  "name": "A98 RT",
+  "type": 1
+ },
+ "0137": {
+  "fwtype": 2,
+  "model": "TK51Q",
+  "name": "A104 Master  8K",
+  "type": 1
+ },
+ "0138": {
+  "fwtype": 2,
+  "model": "TK51CU",
+  "name": "A87 Master 8K",
+  "type": 1
+ },
+ "0139": {
+  "fwtype": 6,
+  "model": "TK51N",
+  "name": "CK100",
+  "type": 1
+ },
+ "0140": {
+  "fwtype": 6,
+  "model": "TK50TRT",
+  "name": "CK98 MAX",
+  "type": 1
+ },
+ "0145": {
+  "fwtype": 4,
+  "model": "TK52L",
+  "name": "A75 HE",
+  "type": 1
+ },
+ "0146": {
+  "fwtype": 2,
+  "model": "TK51Q",
+  "name": "USB 2.4G Receiver",
+  "type": 2
+ },
+ "0150": {
+  "fwtype": 0,
+  "model": "TK51D",
+  "name": "EK81 MAX",
+  "type": 1
+ },
+ "0152": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "CK75 PRO",
+  "type": 1
+ },
+ "0159": {
+  "fwtype": 4,
+  "model": "TK51C",
+  "name": "EK87 RT 8K",
+  "type": 1
+ },
+ "0160": {
+  "fwtype": 4,
+  "model": "TK51Q",
+  "name": "EK106 RT 8K",
+  "type": 1
+ },
+ "0161": {
+  "fwtype": 0,
+  "model": "TK52Q",
+  "name": "COOL 98",
+  "type": 1
+ },
+ "0162": {
+  "fwtype": 4,
+  "model": "TK51D",
+  "name": "CK75 08G",
+  "type": 1
+ },
+ "0163": {
+  "fwtype": 0,
+  "model": "TK51Q",
+  "name": "DK108 PRO",
+  "type": 1
+ },
+ "0164": {
+  "fwtype": 6,
+  "model": "TK51N",
+  "name": "CK100",
+  "type": 1
+ },
+ "0165": {
+  "fwtype": 6,
+  "model": "TK50TRT",
+  "name": "CK98 MAX",
+  "type": 1
+ },
+ "0166": {
+  "fwtype": 6,
+  "model": "TK52Q",
+  "name": "CK98 Ultra",
+  "type": 1
+ },
+ "0167": {
+  "fwtype": 0,
+  "model": "TK529",
+  "name": "DK87 PRO",
+  "type": 1
+ },
+ "0169": {
+  "fwtype": 6,
+  "model": "TK52U",
+  "name": "CK87 MAX",
+  "type": 1
+ },
+ "0170": {
+  "fwtype": 0,
+  "model": "TK52K",
+  "name": "EK815 MAX",
+  "type": 1
+ },
+ "0174": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "CK75 PRO",
+  "type": 1
+ },
+ "0175": {
+  "fwtype": 6,
+  "model": "TK53H",
+  "name": "A68",
+  "type": 1
+ },
+ "0178": {
+  "fwtype": 0,
+  "model": "TK51V",
+  "name": "FK98",
+  "type": 1
+ },
+ "0179": {
+  "fwtype": 6,
+  "model": "TK51Q",
+  "name": "EK108 RT",
+  "type": 1
+ },
+ "0180": {
+  "fwtype": 6,
+  "model": "TK51C",
+  "name": "EK87RT WP",
+  "type": 1
+ },
+ "0187": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "CK75 PRO",
+  "type": 1
+ },
+ "0188": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "猎光75",
+  "type": 1
+ },
+ "0191": {
+  "fwtype": 6,
+  "model": "TK52Q",
+  "name": "COOL 98",
+  "type": 1
+ },
+ "0192": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "CK75 PRO",
+  "type": 1
+ },
+ "0193": {
+  "fwtype": 6,
+  "model": "TK51D",
+  "name": "CK75",
+  "type": 1
+ },
+ "0194": {
+  "fwtype": 6,
+  "model": "TK52Q",
+  "name": "CK98 Ultra",
+  "type": 1
+ },
+ "0195": {
+  "fwtype": 6,
+  "model": "TK52Q",
+  "name": "CK98 Ultra",
+  "type": 1
+ },
+ "0196": {
+  "fwtype": 6,
+  "model": "TK52Q",
+  "name": "CK98 Ultra",
+  "type": 1
+ },
+ "0198": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0199": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0201": {
+  "fwtype": 6,
+  "model": "TK51D",
+  "name": "CK75",
+  "type": 1
+ },
+ "0202": {
+  "fwtype": 0,
+  "model": "TK53N",
+  "name": "FLEX 75",
+  "type": 1
+ },
+ "0205": {
+  "fwtype": 6,
+  "model": "TK51N",
+  "name": "CK100",
+  "type": 1
+ },
+ "0206": {
+  "fwtype": 0,
+  "model": "TK51QU",
+  "name": "A104PRO8K V2",
+  "type": 1
+ },
+ "0208": {
+  "fwtype": 6,
+  "model": "TK50TRT",
+  "name": "CK98 MAX",
+  "type": 1
+ },
+ "0209": {
+  "fwtype": 6,
+  "model": "TK52Q",
+  "name": "CK98 Ultra",
+  "type": 1
+ },
+ "0210": {
+  "fwtype": 1,
+  "model": "TK53P",
+  "name": "FLEX 87",
+  "type": 1
+ },
+ "0211": {
+  "fwtype": 1,
+  "model": "Dongle",
+  "name": "USB 2.4G Receiver",
+  "type": 2
+ },
+ "0214": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0216": {
+  "fwtype": 6,
+  "model": "TK52Q",
+  "name": "CK98 Ultra",
+  "type": 1
+ },
+ "0223": {
+  "fwtype": 6,
+  "model": "TK51D",
+  "name": "CK75",
+  "type": 1
+ },
+ "0224": {
+  "fwtype": 6,
+  "model": "TK51N",
+  "name": "CK100",
+  "type": 1
+ },
+ "0229": {
+  "fwtype": 6,
+  "model": "TK599",
+  "name": "COOL 60 / EK60 HE",
+  "type": 1
+ },
+ "0230": {
+  "fwtype": 6,
+  "model": "TK51D",
+  "name": "CK75",
+  "type": 1
+ },
+ "0232": {
+  "fwtype": 6,
+  "model": "TK51D",
+  "name": "CK75",
+  "type": 1
+ },
+ "0233": {
+  "fwtype": 1,
+  "model": "TK53M",
+  "name": "Flex 98",
+  "type": 1
+ },
+ "0234": {
+  "fwtype": 6,
+  "model": "TK53N",
+  "name": "FLEX 75",
+  "type": 1
+ },
+ "0236": {
+  "fwtype": 6,
+  "model": "TK53Q",
+  "name": "影刃75",
+  "type": 1
+ },
+ "0237": {
+  "fwtype": 6,
+  "model": "TK51C",
+  "name": "EK87RT WP",
+  "type": 1
+ },
+ "0238": {
+  "fwtype": 6,
+  "model": "TK51Q",
+  "name": "EK108 RT",
+  "type": 1
+ },
+ "0239": {
+  "fwtype": 6,
+  "model": "TK51G",
+  "name": "猎光75",
+  "type": 1
+ },
+ "0241": {
+  "fwtype": 6,
+  "model": "TK52U",
+  "name": "CK87 MAX",
+  "type": 1
+ },
+ "0244": {
+  "fwtype": 6,
+  "model": "TK53V",
+  "name": "冰刃75",
+  "type": 1
+ },
+ "0246": {
+  "fwtype": 6,
+  "model": "TK50G",
+  "name": "锋刃 75",
+  "type": 1
+ },
+ "0249": {
+  "fwtype": 6,
+  "model": "TK51D",
+  "name": "CK75",
+  "type": 1
+ },
+ "0252": {
+  "fwtype": 6,
+  "model": "TK51Q",
+  "name": "CK108 HE",
+  "type": 1
+ },
+ "0253": {
+  "fwtype": 6,
+  "model": "TK52U",
+  "name": "CK87 MAX",
+  "type": 1
+ },
+ "1045": {
+  "fwtype": 0,
+  "model": "TM238",
+  "name": "A980",
+  "type": 0
+ },
+ "1074": {
+  "fwtype": 2,
+  "model": "TM243FDongle",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1082": {
+  "fwtype": 0,
+  "model": "TM243",
+  "name": "CM610 PRO",
+  "type": 0
+ },
+ "1084": {
+  "fwtype": 2,
+  "model": "TM243F",
+  "name": "A950",
+  "type": 0
+ },
+ "1107": {
+  "fwtype": 2,
+  "model": "TM230G",
+  "name": "EM903",
+  "type": 0
+ },
+ "1108": {
+  "fwtype": 2,
+  "model": "TM230GDongle",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1112": {
+  "fwtype": 2,
+  "model": "TM265",
+  "name": "A950 PRO",
+  "type": 0
+ },
+ "1114": {
+  "fwtype": 2,
+  "model": "TM265Dongle",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1115": {
+  "fwtype": 2,
+  "model": "TM265Dongle",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1117": {
+  "fwtype": 2,
+  "model": "TM271F",
+  "name": "A950 PRO Mg",
+  "type": 0
+ },
+ "1118": {
+  "fwtype": 2,
+  "model": "TM265KR",
+  "name": "A950G",
+  "type": 0
+ },
+ "1129": {
+  "fwtype": 1,
+  "model": "TM270LCD",
+  "name": "A980 PRO MAX",
+  "type": 0
+ },
+ "1130": {
+  "fwtype": 1,
+  "model": "TM270",
+  "name": "A980 PRO",
+  "type": 0
+ },
+ "1131": {
+  "fwtype": 1,
+  "model": "TM270FDongle",
+  "name": "Wireless Dongle",
+  "type": 2
+ },
+ "1134": {
+  "fwtype": 2,
+  "model": "TM243F",
+  "name": "CM610 PRO",
+  "type": 0
+ },
+ "1135": {
+  "fwtype": 2,
+  "model": "TM243FDongle",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1136": {
+  "fwtype": 2,
+  "model": "TM242F",
+  "name": "CM670 PRO",
+  "type": 0
+ },
+ "1141": {
+  "fwtype": 0,
+  "model": "TM265U",
+  "name": "CM610 V2",
+  "type": 0
+ },
+ "1147": {
+  "fwtype": 1,
+  "model": "TM275F",
+  "name": "A950 AIR",
+  "type": 0
+ },
+ "1148": {
+  "fwtype": 1,
+  "model": "TM270FAIM",
+  "name": "A980 PRO",
+  "type": 0
+ },
+ "1150": {
+  "fwtype": 1,
+  "model": "TM270FAIMLCD",
+  "name": "A980 PRO MAX",
+  "type": 0
+ },
+ "1151": {
+  "fwtype": 1,
+  "model": "TM270FAIMLCD",
+  "name": "A980 PRO MAX",
+  "type": 0
+ },
+ "1152": {
+  "fwtype": 0,
+  "model": "TM265U",
+  "name": "CM610 V2",
+  "type": 0
+ },
+ "1153": {
+  "fwtype": 2,
+  "model": "TM271F",
+  "name": "A950 PRO Mg",
+  "type": 0
+ },
+ "1154": {
+  "fwtype": 2,
+  "model": "TM275DGDongle",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1155": {
+  "fwtype": 2,
+  "model": "TM243G",
+  "name": "CM610 MAX",
+  "type": 0
+ },
+ "1156": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1159": {
+  "fwtype": 0,
+  "model": "TM265U",
+  "name": "CM610 V2",
+  "type": 0
+ },
+ "1163": {
+  "fwtype": 2,
+  "model": "TM290",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1165": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "CM610 V2 MAX",
+  "type": 0
+ },
+ "1166": {
+  "fwtype": 1,
+  "model": "TM270F",
+  "name": "A980 PRO",
+  "type": 0
+ },
+ "1168": {
+  "fwtype": 2,
+  "model": "TM243F",
+  "name": "CM610 MAX",
+  "type": 0
+ },
+ "1169": {
+  "fwtype": 1,
+  "model": "TM275F",
+  "name": "A950 AIR",
+  "type": 0
+ },
+ "1174": {
+  "fwtype": 2,
+  "model": "TM275F",
+  "name": "A950 AIR",
+  "type": 0
+ },
+ "1175": {
+  "fwtype": 2,
+  "model": "TM275FGDongle",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1181": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "CM610 V2 MAX",
+  "type": 0
+ },
+ "1182": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "A950 LCD",
+  "type": 0
+ },
+ "1185": {
+  "fwtype": 2,
+  "model": "TM275D",
+  "name": "A950 AIR",
+  "type": 0
+ },
+ "1193": {
+  "fwtype": 2,
+  "model": "TM275D",
+  "name": "A950 AIR",
+  "type": 0
+ },
+ "1196": {
+  "fwtype": 2,
+  "model": "TM275D",
+  "name": "A950 Wing",
+  "type": 0
+ },
+ "1217": {
+  "fwtype": 2,
+  "model": "TM283",
+  "name": "A950 Ultra",
+  "type": 0
+ },
+ "1218": {
+  "fwtype": 2,
+  "model": "TM290D",
+  "name": "极风",
+  "type": 0
+ },
+ "1219": {
+  "fwtype": 2,
+  "model": "TM2XX",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1220": {
+  "fwtype": 2,
+  "model": "TM287D",
+  "name": "羽翼",
+  "type": 0
+ },
+ "1226": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "AE6",
+  "type": 0
+ },
+ "1227": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1233": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "AE6 PRO",
+  "type": 0
+ },
+ "1235": {
+  "fwtype": 2,
+  "model": "TM287F",
+  "name": "AE7 PRO",
+  "type": 0
+ },
+ "1237": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "极风Max",
+  "type": 0
+ },
+ "1238": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1244": {
+  "fwtype": 2,
+  "model": "TM265F",
+  "name": "A950 GM",
+  "type": 0
+ },
+ "1245": {
+  "fwtype": 2,
+  "model": "TM265",
+  "name": "A950GD",
+  "type": 0
+ },
+ "1246": {
+  "fwtype": 2,
+  "model": "TM01AF",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1250": {
+  "fwtype": 2,
+  "model": "TM287",
+  "name": "AE7",
+  "type": 0
+ },
+ "1257": {
+  "fwtype": 2,
+  "model": "TM287",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1258": {
+  "fwtype": 2,
+  "model": "TM290",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1259": {
+  "fwtype": 2,
+  "model": "TM265F",
+  "name": "A950GD",
+  "type": 0
+ },
+ "1260": {
+  "fwtype": 2,
+  "model": "TM00J",
+  "name": "Ultra 07",
+  "type": 0
+ },
+ "1261": {
+  "fwtype": 2,
+  "model": "TM290",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1263": {
+  "fwtype": 1,
+  "model": "TM290",
+  "name": "CM620",
+  "type": 0
+ },
+ "1264": {
+  "fwtype": 2,
+  "model": "TM290",
+  "name": "AE6",
+  "type": 0
+ },
+ "1265": {
+  "fwtype": 2,
+  "model": "TM290",
+  "name": "AE6",
+  "type": 0
+ },
+ "1271": {
+  "fwtype": 2,
+  "model": "TM00AF",
+  "name": "LM180T",
+  "type": 0
+ },
+ "1283": {
+  "fwtype": 2,
+  "model": "TM265F",
+  "name": "A950G",
+  "type": 0
+ },
+ "1284": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "A950G",
+  "type": 0
+ },
+ "1286": {
+  "fwtype": 2,
+  "model": "TM265F",
+  "name": "A950GD",
+  "type": 0
+ },
+ "1287": {
+  "fwtype": 2,
+  "model": "TM01A",
+  "name": "极光",
+  "type": 0
+ },
+ "1288": {
+  "fwtype": 2,
+  "model": "TM265F",
+  "name": "DAREU Receiver",
+  "type": 2
+ },
+ "1289": {
+  "fwtype": 2,
+  "model": "TM00P",
+  "name": "猎风V3",
+  "type": 0
+ },
+ "1292": {
+  "fwtype": 2,
+  "model": "TM00T",
+  "name": "Ultra09",
+  "type": 0
+ },
+ "1293": {
+  "fwtype": 2,
+  "model": "TP040",
+  "name": "Ultra07",
+  "type": 0
+ },
+ "1295": {
+  "fwtype": 2,
+  "model": "TM290D",
+  "name": "极风3",
+  "type": 0
+ },
+ "1298": {
+  "fwtype": 2,
+  "model": "TM00PF",
+  "name": "EM910G",
+  "type": 0
+ },
+ "1299": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "AE6",
+  "type": 0
+ },
+ "1301": {
+  "fwtype": 2,
+  "model": "TM01AF",
+  "name": "A950XH",
+  "type": 0
+ },
+ "1302": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "CM610 ultra v2",
+  "type": 0
+ },
+ "1303": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "A950GD PRO",
+  "type": 0
+ },
+ "1304": {
+  "fwtype": 2,
+  "model": "TM290",
+  "name": "CM620",
+  "type": 0
+ },
+ "1305": {
+  "fwtype": 2,
+  "model": "TM173",
+  "name": "EM905 Pro",
+  "type": 0
+ },
+ "1328": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "AE6",
+  "type": 0
+ },
+ "1329": {
+  "fwtype": 2,
+  "model": "TM265D",
+  "name": "A950 SE",
+  "type": 0
+ },
+ "1330": {
+  "fwtype": 2,
+  "model": "TM290F",
+  "name": "AE6 V2",
+  "type": 0
+ },
+ "1332": {
+  "fwtype": 2,
+  "model": "TM01D",
+  "name": "AE5",
+  "type": 0
+ },
+ "1333": {
+  "fwtype": 2,
+  "model": "TM01D",
+  "name": "2.4G Receiver",
+  "type": 2
+ },
+ "1334": {
+  "fwtype": 2,
+  "model": "TM275D",
+  "name": "A950 Wing",
+  "type": 0
+ },
+ "1335": {
+  "fwtype": 2,
+  "model": "TM259F",
+  "name": "EM911T",
+  "type": 0
+ },
+ "1337": {
+  "fwtype": 2,
+  "model": "TM290D",
+  "name": "AE6",
+  "type": 0
+ },
+ "F055": {
+  "fwtype": 4,
+  "model": "TK52L",
+  "name": "A75 HE",
+  "type": 1
+ }
+}
