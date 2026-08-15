@@ -1,8 +1,10 @@
 """Physical key layout of the Dareu EK87 PRO (6 x 17 LED matrix).
 
-The firmware addresses LEDs row-major, packing each physical row from
-column 0.  Labels below are used only for the drawing panel; the protocol
-itself knows nothing about key names.
+The firmware addresses LEDs row-major but leaves holes where a physical row
+has no switch in that matrix column (wide keys and the gaps between key
+groups).  This table was inferred from the vendor key IDs and verified against
+the keyboard: Enter, RShift, Menu, RCtrl and the arrow cluster sit behind such
+holes.
 
 Each ``Key`` carries the *matrix column* it lights up (``cell``); the row is
 the index in ``ROWS``.  Widths are in keyboard units (1u = a normal letter
@@ -27,11 +29,11 @@ def _letters(text: str, start: int) -> list[Key]:
 
 
 ROWS: tuple[tuple[Key, ...], ...] = (
-    # row 0 – function row (16 keys)
+    # row 0 – function row (16 keys, hole at column 0)
     tuple(
-        [Key("Esc", 0)]
-        + [Key(f"F{i}", i) for i in range(1, 13)]
-        + [Key("PrtSc", 13, gap=0.5), Key("ScrLk", 14), Key("Pause", 15)]
+        [Key("Esc", 1)]
+        + [Key(f"F{i}", i + 1) for i in range(1, 13)]
+        + [Key("PrtSc", 14, gap=0.5), Key("ScrLk", 15), Key("Pause", 16)]
     ),
     # row 1 – numbers (17 keys, all columns used)
     tuple(
@@ -47,33 +49,33 @@ ROWS: tuple[tuple[Key, ...], ...] = (
         + [Key("[", 11), Key("]", 12), Key("\\", 13, width=1.5)]
         + [Key("Del", 14, gap=0.5), Key("End", 15), Key("PgDn", 16)]
     ),
-    # row 3 – home row (13 keys)
+    # row 3 – home row (13 keys, hole at column 12 before Enter)
     tuple(
         [Key("Caps", 0, width=1.75)]
         + _letters("ASDFGHJKL", 1)
-        + [Key(";", 10), Key("'", 11), Key("Enter", 12, width=2.25)]
+        + [Key(";", 10), Key("'", 11), Key("Enter", 13, width=2.25)]
     ),
-    # row 4 – bottom letter row (13 keys)
+    # row 4 – bottom letter row (13 keys, holes at 11, 12, 14, 15)
     tuple(
         [Key("LShift", 0, width=2.25)]
         + _letters("ZXCVBNM", 1)
         + [Key(",", 8), Key(".", 9), Key("/", 10)]
-        + [Key("RShift", 11, width=2.75, gap=0.5), Key("Up", 12, gap=0.5)]
+        + [Key("RShift", 13, width=2.75, gap=0.5), Key("Up", 16, gap=0.5)]
     ),
-    # row 5 – modifiers and arrows (11 keys)
+    # row 5 – modifiers and arrows (11 keys, holes at 3–6, 8 and 10)
     tuple(
         [
             Key("LCtrl", 0, 1.25),
             Key("Win", 1, 1.25),
             Key("Alt", 2, 1.25),
-            Key("Space", 3, 6.25),
-            Key("RAlt", 4, 1.25),
-            Key("Fn", 5, 1.25),
-            Key("Menu", 6, 1.25, gap=0.5),
-            Key("RCtrl", 7, 1.25),
-            Key("Left", 8, gap=0.5),
-            Key("Down", 9),
-            Key("Right", 10),
+            Key("Space", 7, 6.25),
+            Key("RAlt", 9, 1.25),
+            Key("Fn", 11, 1.25),
+            Key("Menu", 12, 1.25, gap=0.5),
+            Key("RCtrl", 13, 1.25),
+            Key("Left", 14, gap=0.5),
+            Key("Down", 15),
+            Key("Right", 16),
         ]
     ),
 )
