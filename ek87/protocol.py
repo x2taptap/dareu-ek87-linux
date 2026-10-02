@@ -88,7 +88,10 @@ def build(
 
 
 FRAME_EFFECT = 18  # StreamingFrame / własny wzór
-FRAME_CHUNK = 16  # maks. diod LED w jednym pakiecie
+# Wiersz EK87 ma 17 diod: 5 bajtów nagłówka + 17*3 RGB = 56 bajtów ładunku,
+# co nadal mieści się w raporcie 64-bajtowym. Cały wiersz w jednym pakiecie
+# pozwala też zaadresować ostatnią kolumnę (16).
+FRAME_CHUNK = 17  # maks. diod LED w jednym pakiecie
 FRAME_FLAG_NORMAL = 0x01
 FRAME_FLAG_FINAL = 0x81  # 0x80 = ostatni pakiet całej klatki
 
