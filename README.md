@@ -37,7 +37,7 @@ Szczegóły: [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
 ## Instalacja
 
 ```bash
-git clone https://github.com/<TWOJ_USER>/dareu-ek87-linux.git
+git clone https://github.com/x2taptap/dareu-ek87-linux.git
 cd dareu-ek87-linux
 sudo ./install.sh
 ```

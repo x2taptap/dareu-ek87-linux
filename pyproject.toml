@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "ueer" }]
+authors = [{ name = "x2taptap" }]
 keywords = ["dareu", "ek87", "rgb", "keyboard", "hidraw", "linux"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -34,9 +34,9 @@ dev = ["ruff>=0.6", "build>=1.2"]
 dareu-ek87 = "ek87.cli:main"
 
 [project.urls]
-Documentation = "https://github.com/ueer/dareu-ek87-linux/tree/main/docs"
-Repository = "https://github.com/ueer/dareu-ek87-linux"
-Issues = "https://github.com/ueer/dareu-ek87-linux/issues"
+Documentation = "https://github.com/x2taptap/dareu-ek87-linux/tree/main/docs"
+Repository = "https://github.com/x2taptap/dareu-ek87-linux"
+Issues = "https://github.com/x2taptap/dareu-ek87-linux/issues"
 
 [tool.setuptools]
 packages = ["ek87"]
