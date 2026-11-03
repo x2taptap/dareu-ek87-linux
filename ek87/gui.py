@@ -86,7 +86,7 @@ class App:
             region = kb.select_region(body.get("region"))
             pixels = body.get("pixels")
             if not isinstance(pixels, list) or not pixels:
-                raise ValueError("brak wzoru (pixels)")
+                raise ValueError("missing pattern (pixels)")
             packets = kb.send_frame(region.id, pixels)
             return {
                 "ok": True,
@@ -184,20 +184,20 @@ def make_handler(app: App):
 def serve(host: str = "127.0.0.1", port: int = 8777, open_browser: bool = True) -> int:
     if host not in ("127.0.0.1", "localhost", "::1"):
         print(
-            "UWAGA: panel nasłuchuje poza localhost — każdy w sieci może "
-            "zmieniać podświetlenie. Używaj tylko w zaufanej sieci."
+            "WARNING: the panel is listening beyond localhost — anyone on the network can "
+            "change your lighting. Use only on a trusted network."
         )
     app = App()
     httpd = ThreadingHTTPServer((host, port), make_handler(app))
     url = f"http://{host}:{port}/"
-    print(f"Dareu EK87 PRO – panel podświetlenia: {url}")
-    print("Zamknij proces (Ctrl+C), aby zakończyć.")
+    print(f"Dareu EK87 PRO – lighting panel: {url}")
+    print("Press Ctrl+C to stop.")
     if open_browser:
         threading.Timer(0.4, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\nZamykanie.")
+        print("\nShutting down.")
     finally:
         httpd.server_close()
         app.drop()

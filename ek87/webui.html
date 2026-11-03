@@ -1,103 +1,116 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dareu EK87 PRO · Podświetlenie</title>
+<title>Dareu EK87 PRO · Lighting</title>
 <style>
   :root{
-    --bg:#0d0f13; --card:#151920; --card2:#1b2029; --line:#252c37;
-    --fg:#e8edf5; --muted:#8b97a8; --accent:#ea5413; --accent2:#ff7a3d;
-    --ok:#43d17c; --err:#ff5f57;
+    color-scheme:dark;
+    --bg:#0a0c10; --card:#12161d; --card2:#181d26; --card3:#1f2530; --line:#262d39; --line2:#394253;
+    --fg:#eef2f8; --muted:#8f9bad; --dim:#5d697b; --accent:#ff6a1f; --accent2:#ff8f4d; --accent-bg:#2a1710;
+    --ok:#43d17c; --err:#ff5f57; --r:14px;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#1a2029 0%,var(--bg) 55%);
-       color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-  header{display:flex;align-items:center;gap:16px;padding:22px 28px;border-bottom:1px solid var(--line);
-         background:linear-gradient(180deg,#12161dcc,#0d0f1300);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
-  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a72f00);
-        display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 6px 18px #ea541355}
-  h1{font-size:17px;margin:0;letter-spacing:.4px}
-  h1 small{display:block;font-weight:400;color:var(--muted);font-size:12px;letter-spacing:.2px}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:radial-gradient(900px 480px at 85% -10%,#2a140a 0%,transparent 60%),
+                  radial-gradient(900px 520px at 5% -20%,#13202e 0%,transparent 60%),var(--bg);
+       -webkit-font-smoothing:antialiased}
+  :focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  header{display:flex;align-items:center;gap:14px;padding:14px 28px;position:sticky;top:0;z-index:5;
+         background:#0a0c10cc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;
+        background:linear-gradient(135deg,var(--accent2),#b23400);box-shadow:0 6px 22px #ff6a1f44}
+  .logo svg{width:22px;height:22px}
+  h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.3px;line-height:1.2}
+  h1 small{display:block;font-weight:400;color:var(--muted);font-size:12px;letter-spacing:0}
   .spacer{flex:1}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);display:inline-block;margin-right:6px}
-  main{max-width:980px;margin:0 auto;padding:26px 22px 60px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);font-size:12.5px}
+  main{max-width:1000px;margin:0 auto;padding:26px 22px 64px;display:grid;gap:22px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+        border-radius:999px;padding:5px 13px;color:var(--muted);font-size:12.5px}
   .chip b{color:var(--fg);font-weight:600}
-  .card{background:linear-gradient(180deg,#171b23,#141821);border:1px solid var(--line);border-radius:18px;
-        padding:22px;box-shadow:0 20px 50px #00000055}
+  .chip.live{color:var(--ok);border-color:#1f4a33;background:#0f1d16}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+        border-radius:20px;padding:24px;box-shadow:0 24px 60px #0008, inset 0 1px 0 #ffffff08}
+  h2{display:flex;align-items:center;gap:10px;font-size:11.5px;text-transform:uppercase;letter-spacing:1.6px;
+     color:var(--muted);margin:0 0 14px;font-weight:600}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
   .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .regions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-  .pill{border:1px solid var(--line);background:var(--card2);color:var(--muted);border-radius:10px;
-        padding:8px 14px;cursor:pointer;font-size:13.5px;transition:.15s}
-  .pill:hover{color:var(--fg);border-color:#3a4353}
-  .pill.active{background:linear-gradient(135deg,var(--accent),#c23d06);color:#fff;border-color:transparent;
-               box-shadow:0 8px 20px #ea541340}
-  h2{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin:0 0 12px;font-weight:600}
-  .effects{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-bottom:24px}
-  .eff{border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:10px 12px;
-       cursor:pointer;color:var(--muted);font-size:13px;transition:.15s;text-align:left;overflow:hidden;
+  .regions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;padding:5px;background:var(--bg);
+           border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%}
+  .pill{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:7px 15px;cursor:pointer;
+        font:inherit;font-size:13.5px;transition:.15s}
+  .pill:hover{color:var(--fg)}
+  .pill.active{background:linear-gradient(135deg,var(--accent),#c43f05);color:#fff;box-shadow:0 6px 18px #ff6a1f40}
+  .effects{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin-bottom:26px}
+  .eff{border:1px solid var(--line);background:var(--card3);border-radius:11px;padding:10px 12px;cursor:pointer;
+       color:var(--muted);font:inherit;font-size:13px;transition:.15s;text-align:left;overflow:hidden;
        text-overflow:ellipsis;white-space:nowrap}
-  .eff:hover{color:var(--fg);border-color:#3a4353;transform:translateY(-1px)}
-  .eff.active{color:#fff;border-color:var(--accent);background:#2a1a12;box-shadow:inset 0 0 0 1px #ea541355}
-  .controls{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid var(--line);padding-top:22px}
-  @media (max-width:700px){.controls{grid-template-columns:1fr}}
-  .ctl label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:10px}
+  .eff:hover{color:var(--fg);border-color:var(--line2);transform:translateY(-1px)}
+  .eff.active{color:#fff;border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 1px #ff6a1f55,0 6px 20px #ff6a1f22}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:24px}
+  @media (max-width:700px){.controls{grid-template-columns:1fr}header{padding:12px 16px}main{padding:18px 14px 56px}.card{padding:18px}}
+  .ctl{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .ctl label{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-bottom:12px}
   .ctl label b{color:var(--fg);font-variant-numeric:tabular-nums}
-  input[type=range]{width:100%;-webkit-appearance:none;height:6px;border-radius:99px;background:#2a3140;outline:none}
+  input[type=range]{--p:50%;width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;outline:none;
+    background:linear-gradient(90deg,var(--accent) var(--p),#2a3140 var(--p))}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
-    background:var(--accent2);cursor:pointer;box-shadow:0 0 0 4px #ea541330}
-  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--accent2);cursor:pointer}
+    background:#fff;border:3px solid var(--accent);cursor:pointer;box-shadow:0 0 0 4px #ff6a1f2e}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border:3px solid var(--accent);border-radius:50%;background:#fff;cursor:pointer}
   .colorbox{display:flex;align-items:center;gap:12px}
-  input[type=color]{width:52px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card2);
-                    padding:3px;cursor:pointer}
-  input[type=color]:disabled{opacity:.35;cursor:not-allowed}
-  select:disabled,input[type=range]:disabled{opacity:.35;cursor:not-allowed}
-  .swatches{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-  .swatch{width:24px;height:24px;border-radius:8px;border:1px solid #ffffff22;cursor:pointer;
-          box-shadow:inset 0 0 0 1px #00000033;transition:.12s}
-  .swatch:hover{transform:translateY(-1px);border-color:#fff9}
+  input[type=color]{width:52px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card2);padding:3px;cursor:pointer}
+  input[type=color]:disabled,select:disabled,input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+  .swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .swatch{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff22;cursor:pointer;padding:0;transition:.12s}
+  .swatch:hover{transform:scale(1.12);border-color:#fffa}
   .swatch.active{outline:2px solid var(--accent2);outline-offset:2px}
   .hex{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);font-size:13px}
-  button.action{border:1px solid var(--line);background:var(--card2);color:var(--fg);border-radius:10px;
-                padding:9px 14px;cursor:pointer;font-size:13px}
-  button.action:hover{border-color:#3a4353}
+  button.action{border:1px solid var(--line);background:var(--card3);color:var(--fg);border-radius:10px;
+                padding:9px 15px;cursor:pointer;font:inherit;font-size:13px;transition:.15s}
+  button.action:hover{border-color:var(--line2);background:#252c39}
   button.danger:hover{border-color:var(--err);color:#ffb4b0}
-  select{background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px}
-  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
-         background:#222a36;border:1px solid var(--line);color:var(--fg);padding:11px 18px;border-radius:12px;
-         font-size:13.5px;transition:.25s;pointer-events:none;max-width:80vw}
+  button.primary{background:linear-gradient(135deg,var(--accent),#c43f05);border-color:transparent;color:#fff}
+  button.primary:hover{filter:brightness(1.1);background:linear-gradient(135deg,var(--accent),#c43f05)}
+  button.action:disabled{opacity:.4;cursor:not-allowed}
+  select{background:var(--card3);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:inherit;font-size:13px}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;background:#222a36;
+         border:1px solid var(--line2);color:var(--fg);padding:11px 18px;border-radius:12px;font-size:13.5px;
+         transition:.25s;pointer-events:none;max-width:80vw;box-shadow:0 12px 40px #000a}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   #toast.err{border-color:#7d2b28;background:#2a1717}
-  .hint{color:var(--muted);font-size:12px;margin-top:6px}
+  .hint{color:var(--dim);font-size:12px;margin-top:8px}
   .chk{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;user-select:none}
-  .kb{display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--card2);
-      border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-top:12px}
+  .chk input{accent-color:var(--accent)}
+  .kb{display:flex;flex-direction:column;gap:4px;padding:14px;background:var(--bg);border:1px solid var(--line);
+      border-radius:var(--r);overflow-x:auto;margin-top:14px}
   .kbrow{display:flex;gap:4px;align-items:stretch;min-width:max-content}
-  .key{height:40px;border:1px solid #ffffff18;border-radius:6px;display:grid;place-items:center;
-       font-size:10px;color:#ffffffcc;cursor:crosshair;user-select:none;flex:0 0 auto;
-       background:#090b0f;transition:box-shadow .08s;text-shadow:0 1px 2px #000}
+  .key{height:40px;border:1px solid #ffffff18;border-radius:7px;display:grid;place-items:center;font-size:10px;
+       color:#ffffffcc;cursor:crosshair;user-select:none;flex:0 0 auto;background:#10131a;
+       transition:box-shadow .08s;text-shadow:0 1px 2px #000}
   .key:hover,.cell:hover{box-shadow:0 0 0 2px #ffffff55;z-index:1}
-  .grid{display:grid;grid-template-columns:repeat(17,minmax(18px,1fr));gap:4px;
-        background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
-  .cell{aspect-ratio:1;border-radius:4px;border:1px solid #ffffff14;background:#090b0f;cursor:crosshair}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .seg button{border:0;background:var(--card2);color:var(--muted);padding:8px 14px;font-size:13px;cursor:pointer}
-  .seg button.active{background:#2a1a12;color:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
-  #drawCard.disabled{opacity:.45}
+  .grid{display:grid;grid-template-columns:repeat(17,minmax(18px,1fr));gap:4px;background:var(--bg);
+        border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:14px}
+  .cell{aspect-ratio:1;border-radius:5px;border:1px solid #ffffff14;background:#10131a;cursor:crosshair}
   .key,.cell{touch-action:none}
-  button.action:disabled{opacity:.4;cursor:not-allowed}
-  .errbox{border:1px solid #7d2b28;background:#2a1717;color:#ffd7d4;padding:16px;border-radius:14px;margin-bottom:18px;display:none}
-  footer{color:#596476;font-size:12px;text-align:center;margin-top:26px}
+  .seg{display:inline-flex;padding:3px;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+  .seg button{border:0;background:transparent;color:var(--muted);padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;border-radius:7px}
+  .seg button.active{background:var(--accent-bg);color:#fff;box-shadow:inset 0 0 0 1px #ff6a1f66}
+  #drawCard.disabled{opacity:.45}
+  .errbox{border:1px solid #7d2b28;background:#2a1717;color:#ffd7d4;padding:16px;border-radius:14px;display:none}
+  footer{color:var(--dim);font-size:12px;text-align:center}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">D</div>
-  <h1>DAREU EK87 PRO<small>panel podświetlenia · Linux</small></h1>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+  <h1>Dareu EK87 PRO<small>Lighting panel for Linux</small></h1>
   <div class="spacer"></div>
-  <button class="action" id="btnReconnect" title="Ponów połączenie z urządzeniem">Połącz ponownie</button>
+  <button class="action" id="btnReconnect" title="Reconnect to the device">Reconnect</button>
 </header>
 
 <main>
@@ -108,57 +121,57 @@
   <div class="card">
     <div class="regions" id="regions"></div>
 
-    <h2>Efekt</h2>
+    <h2>Effect</h2>
     <div class="effects" id="effects"></div>
 
     <div class="controls">
       <div class="ctl">
-        <label>Tryb koloru <b><select id="colorMode">
-          <option value="custom">Własny kolor</option>
-          <option value="random">Losowy / automatyczny</option>
+        <label>Colour mode <b><select id="colorMode">
+          <option value="custom">Custom colour</option>
+          <option value="random">Random / automatic</option>
         </select></b></label>
         <div class="colorbox">
           <input type="color" id="color" value="#ea5413">
           <span class="hex" id="hexLabel">—</span>
         </div>
         <div class="swatches" id="swatches"></div>
-        <div class="hint" id="colorHint">Kolor ma zastosowanie tylko dla efektów kolorowych.</div>
+        <div class="hint" id="colorHint">Colour only applies to colour-capable effects.</div>
       </div>
       <div class="ctl">
-        <label>Kierunek efektu <b><select id="direction">
-          <option value="forward">Do przodu</option>
-          <option value="backward">Do tyłu</option>
+        <label>Direction <b><select id="direction">
+          <option value="forward">Forward</option>
+          <option value="backward">Backward</option>
         </select></b></label>
-        <div class="hint" id="dirHint">Kierunek jest dostępny tylko dla efektu Fala.</div>
+        <div class="hint" id="dirHint">Direction is only available for the Wave effect.</div>
       </div>
       <div class="ctl">
-        <label>Profil <b><select id="profile"></select></b></label>
-        <div class="hint">Ustawienia podświetlenia są zapisywane w profilu klawiatury.</div>
+        <label>Profile <b><select id="profile"></select></b></label>
+        <div class="hint">Lighting settings are stored in the keyboard profile.</div>
       </div>
       <div class="ctl">
-        <label>Jasność <b id="brightVal">—</b></label>
+        <label>Brightness <b id="brightVal">—</b></label>
         <input type="range" id="brightness" min="1" max="100" step="1">
-        <div class="hint" id="brightHint">Jasność działa dla każdego efektu poza „Wyłączone”.</div>
+        <div class="hint" id="brightHint">Brightness works for every effect except “Off”.</div>
       </div>
       <div class="ctl">
-        <label>Prędkość efektu <b id="speedVal">—</b></label>
+        <label>Effect speed <b id="speedVal">—</b></label>
         <input type="range" id="speed" min="1" max="10" step="1">
-        <div class="hint" id="speedHint">Niektóre efekty (m.in. Reaktywny) nie mają regulacji prędkości.</div>
+        <div class="hint" id="speedHint">Some effects (e.g. Reactive) have no speed control.</div>
       </div>
     </div>
 
     <div class="row" style="margin-top:22px">
-      <button class="action danger" id="btnOff">Wyłącz podświetlenie</button>
-      <button class="action" id="btnRefresh">Odśwież stan</button>
+      <button class="action danger" id="btnOff">Turn lighting off</button>
+      <button class="action" id="btnRefresh">Refresh state</button>
     </div>
   </div>
 
   <div class="card" id="drawCard" style="margin-top:22px">
-    <h2>Własny wzór — rysowanie</h2>
+    <h2>Custom pattern — per-key drawing</h2>
     <div class="row" style="justify-content:space-between">
       <div class="seg" id="viewMode">
-        <button data-view="keyboard" class="active">Klawiatura</button>
-        <button data-view="grid">Siatka 6×17</button>
+        <button data-view="keyboard" class="active">Keyboard</button>
+        <button data-view="grid">Grid 6×17</button>
       </div>
       <div class="colorbox">
         <input type="color" id="drawColor" value="#ff0000">
@@ -169,22 +182,21 @@
     <div id="keyboardView" class="kb"></div>
     <div id="gridView" class="grid" style="display:none"></div>
     <div class="row" style="margin-top:16px">
-      <button class="action" id="btnFrameSend">Wyślij wzór</button>
-      <button class="action" id="btnFrameFill">Wypełnij kolorem</button>
-      <button class="action" id="btnFrameClear">Wyczyść</button>
-      <button class="action" id="btnFrameTest">Wzór testowy</button>
-      <label class="chk"><input type="checkbox" id="frameLive"> wysyłaj na żywo</label>
+      <button class="action primary" id="btnFrameSend">Send pattern</button>
+      <button class="action" id="btnFrameFill">Fill with colour</button>
+      <button class="action" id="btnFrameClear">Clear</button>
+      <button class="action" id="btnFrameTest">Test pattern</button>
+      <label class="chk"><input type="checkbox" id="frameLive"> live update</label>
       <span class="hint" id="frameStatus"></span>
     </div>
     <div class="hint">
-      Wzór zastępuje bieżący efekt i jest trzymany w RAM klawiatury — po odłączeniu
-      zasilania trzeba go wysłać ponownie. Rysuj lewym przyciskiem, prawym wymazuj.
-      Widok „Siatka” pokazuje surowe komórki matrycy (przydatny, jeśli etykiety
-      klawiszy nie zgadzają się z rzeczywistością).
+      The pattern replaces the current effect and lives in the keyboard's RAM — send it again after a
+      power cycle. Draw with the left mouse button, erase with the right one. “Grid” shows the raw
+      matrix cells, handy if key labels don't match your hardware.
     </div>
   </div>
 
-  <footer>Protokół HID odtworzony z oficjalnego web drivera dr.dareu.com · bez chmury i bez Windows</footer>
+  <footer>HID protocol reverse-engineered from the official dr.dareu.com web driver · no cloud, no Windows</footer>
 </main>
 
 <div id="toast"></div>
@@ -195,7 +207,7 @@ let regionId = null;
 let busy = false;
 let colorMode = "custom";      // "custom" | "random"
 let desiredColor = "#ea5413";
-let frame = null;              // 6 x 17 tablica "#rrggbb" lub null
+let frame = null;              // 6 x 17 array of "#rrggbb" or null
 let frameDragging = false;
 let frameLiveTimer = null;
 let drawColor = "#ff0000";
@@ -253,15 +265,15 @@ function render() {
   showError(null);
   const p = S.product;
   $("#chips").innerHTML = `
-    <span class="chip"><span class="dot"></span>połączono</span>
-    <span class="chip">model <b>${p.name || "-"}</b></span>
+    <span class="chip live"><span class="dot"></span>Connected</span>
+    <span class="chip">Model <b>${p.name || "-"}</b></span>
     <span class="chip">PID <b>${p.pid}</b></span>
-    <span class="chip">firmware <b>${p.firmware || "-"}</b></span>
-    <span class="chip">interfejs <b>${p.path}</b></span>`;
+    <span class="chip">Firmware <b>${p.firmware || "-"}</b></span>
+    <span class="chip">Interface <b>${p.path}</b></span>`;
 
   const prof = $("#profile");
   prof.innerHTML = (S.profiles || [S.profile])
-    .map((id) => `<option value="${id}" ${id === S.profile ? "selected" : ""}>Profil ${id}</option>`)
+    .map((id) => `<option value="${id}" ${id === S.profile ? "selected" : ""}>Profile ${id}</option>`)
     .join("");
 
   const r = region();
@@ -290,9 +302,9 @@ function render() {
   $("#color").disabled = !supportsColor || colorMode !== "custom";
   $("#colorHint").textContent = supportsColor
     ? (colorMode === "custom"
-        ? "Efekt świeci wybranym kolorem."
-        : "Efekt używa kolorów losowych / automatycznych.")
-    : "Ten efekt nie korzysta z własnego koloru.";
+        ? "The effect uses the selected colour."
+        : "The effect uses random / automatic colours.")
+    : "This effect does not use a custom colour.";
   document.querySelectorAll(".swatch").forEach((sw) =>
     sw.classList.toggle("active", supportsColor && colorMode === "custom" &&
       sw.dataset.color.toLowerCase() === desiredColor.toLowerCase())
@@ -301,35 +313,28 @@ function render() {
   $("#direction").value = (r.flag & 0x02) ? "backward" : "forward";
   $("#direction").disabled = !r.direction_enabled;
   $("#dirHint").textContent = r.direction_enabled
-    ? "Kierunek animacji efektu Fala (do przodu / do tyłu)."
-    : "Kierunek jest dostępny tylko dla efektu Fala.";
+    ? "Wave animation direction (forward / backward)."
+    : "Direction is only available for the Wave effect.";
 
   $("#brightness").value = Math.max(1, r.brightness);
   $("#brightVal").textContent = r.brightness + "%";
   $("#brightness").disabled = r.effect === 0;
   $("#brightHint").textContent = r.effect === 0
-    ? "Podświetlenie jest wyłączone."
-    : "Jasność działa dla każdego efektu poza „Wyłączone”.";
+    ? "Lighting is off."
+    : "Brightness works for every effect except “Off”.";
 
   $("#speed").value = r.speed || 4;
   $("#speedVal").textContent = r.speed || 4;
   $("#speed").disabled = !r.speed_enabled;
   $("#speedHint").textContent = r.speed_enabled
-    ? "Prędkość animacji 1–10."
-    : "Ten efekt nie ma regulacji prędkości.";
+    ? "Animation speed 1–10."
+    : "This effect has no speed control.";
 
+  paintSliders();
   updateFrameCard(r);
 }
 
-const EFFECT_NAMES = {
-  0:"Wyłączone",1:"Stały kolor",2:"Oddychanie",3:"Neon",4:"Reaktywny",5:"Fala",
-  6:"Krople deszczu",7:"Zbieranie",8:"Rozchodzące się fale",9:"Biegnące światło",
-  10:"Obrót",11:"Gwiazdy",12:"Nagrzewanie",13:"Własna klatka 1",14:"Własna klatka 2",
-  15:"Własna klatka 3",16:"Własna klatka 4",17:"Własna klatka 5",18:"Klatka strumieniowa",
-  19:"Okrążenie",20:"Tęczowa fala",21:"Fala światła",22:"Strumień",23:"Start",
-  24:"Reaktywny obszar",25:"Reaktywna linia",26:"Wodospad",27:"Skanowanie",28:"Bicie serca",
-  29:"Fluxay",30:"Oddech serca",31:"Oddech księżyca",32:"Oddech gwiazd"
-};
+const EFFECT_NAMES = {0:"Off",1:"Static",2:"Breathing",3:"Neon",4:"Reactive",5:"Wave",6:"Raindrop",7:"Gather",8:"Ripple",9:"Running light",10:"Rotate",11:"Starlit",12:"Heat up",13:"Custom frame 1",14:"Custom frame 2",15:"Custom frame 3",16:"Custom frame 4",17:"Custom frame 5",18:"Streaming frame",19:"Lap",20:"Rainbow wave",21:"Light wave",22:"Steady stream",23:"Start up",24:"Area reactive",25:"Line reactive",26:"Waterfall",27:"Scanning",28:"Heartbeat",29:"Fluxay",30:"Heart breath",31:"Moon breath",32:"Star breath"};
 function effectName(id) { return EFFECT_NAMES[id] || `Efekt ${id}`; }
 
 async function setEffect(effect) {
@@ -349,9 +354,9 @@ async function setEffect(effect) {
   try {
     S = await api("/api/effect", { region: r.id, effect, speed, flag, colors });
     render();
-    toast("Zastosowano: " + effectName(effect));
+    toast("Applied: " + effectName(effect));
   } catch (e) {
-    showError("Nie udało się ustawić efektu: " + e.message);
+    showError("Could not set the effect: " + e.message);
     toast(e.message, true);
   } finally {
     busy = false;
@@ -411,7 +416,7 @@ $("#brightness").addEventListener("change", () => {
     try {
       S = await api("/api/brightness", { region: r.id, value: Number($("#brightness").value) });
       render();
-      toast("Jasność: " + $("#brightness").value + "%");
+      toast("Brightness: " + $("#brightness").value + "%");
     } catch (e) { showError(e.message); toast(e.message, true); }
   }, 120);
 });
@@ -428,7 +433,7 @@ $("#profile").addEventListener("change", async (e) => {
   try {
     S = await api("/api/profile", { value: Number(e.target.value) });
     render();
-    toast("Profil " + e.target.value);
+    toast("Profile " + e.target.value);
   } catch (err) { showError(err.message); toast(err.message, true); }
 });
 
@@ -436,13 +441,13 @@ $("#btnOff").addEventListener("click", async () => {
   try {
     S = await api("/api/off", {});
     render();
-    toast("Podświetlenie wyłączone");
+    toast("Lighting turned off");
   } catch (e) { showError(e.message); toast(e.message, true); }
 });
 
 $("#btnRefresh").addEventListener("click", () => load());
 $("#btnReconnect").addEventListener("click", async () => {
-  try { S = await api("/api/reconnect", {}); render(); toast("Połączono ponownie"); }
+  try { S = await api("/api/reconnect", {}); render(); toast("Reconnected"); }
   catch (e) { showError(e.message); toast(e.message, true); }
 });
 
@@ -457,12 +462,12 @@ async function load() {
     }
     render();
   } catch (e) {
-    showError("Brak połączenia z klawiaturą: " + e.message +
-      " — sprawdź czy klawiatura jest włączona i czy uruchomiono ./install.sh");
+    showError("Cannot reach the keyboard: " + e.message +
+      " — check that the keyboard is on and that ./install.sh has been run");
   }
 }
 
-/* ---------- własny wzór (effect 18) ---------- */
+/* ---------- custom pattern (effect 18) ---------- */
 function blankFrame() {
   return Array.from({ length: 6 }, () => Array(17).fill(null));
 }
@@ -509,7 +514,7 @@ function paintCell(el, erase) {
 function bindPaint(el) {
   el.addEventListener("pointerdown", (e) => {
     if (!frameEnabled()) return;
-    if (e.button === 2) return;          // obsłużone przez contextmenu
+    if (e.button === 2) return;          // handled by contextmenu
     frameDragging = true;
     paintCell(el, e.button === 1);
     e.preventDefault();
@@ -545,7 +550,7 @@ function buildFrameViews() {
       el.style.width = (key.width * 38 - 4) + "px";
       if (key.gap) el.style.marginLeft = (key.gap * 38) + "px";
       el.textContent = key.label;
-      el.title = `${key.label} · rząd ${r}, kolumna ${key.cell}`;
+      el.title = `${key.label} · row ${r}, column ${key.cell}`;
       bindPaint(el);
       line.appendChild(el);
     });
@@ -560,7 +565,7 @@ function buildFrameViews() {
       el.className = "cell";
       el.dataset.r = r;
       el.dataset.c = c;
-      el.title = `rząd ${r}, kolumna ${c}`;
+      el.title = `row ${r}, column ${c}`;
       bindPaint(el);
       grid.appendChild(el);
     }
@@ -598,8 +603,8 @@ function updateFrameCard(r) {
   $("#drawColor").disabled = !ok;
   $("#frameLive").disabled = !ok;
   if (!ok) {
-    $("#frameStatus").textContent = "Własny wzór jest dostępny tylko dla podświetlenia klawiszy.";
-  } else if ($("#frameStatus").textContent.startsWith("Własny wzór")) {
+    $("#frameStatus").textContent = "Custom patterns are only available for key lighting.";
+  } else if ($("#frameStatus").textContent.startsWith("Custom patterns")) {
     $("#frameStatus").textContent = "";
   }
 }
@@ -618,10 +623,10 @@ async function sendFrame(silent) {
     const res = await api("/api/frame", { region: r.id, pixels: frame });
     r.effect = 18;
     render();
-    $("#frameStatus").textContent = `Wysłano ${res.packets} pakietów.`;
-    if (!silent) toast("Wzór wysłany do klawiatury");
+    $("#frameStatus").textContent = `Sent ${res.packets} packets.`;
+    if (!silent) toast("Pattern sent to the keyboard");
   } catch (e) {
-    showError("Nie udało się wysłać wzoru: " + e.message);
+    showError("Could not send the pattern: " + e.message);
     toast(e.message, true);
   } finally {
     busy = false;
@@ -648,14 +653,14 @@ function testFrame() {
   renderFrame();
   storeFrame();
   scheduleLive();
-  toast("Wzór testowy: każdy rząd ma inny kolor");
+  toast("Test pattern: every row has its own colour");
 }
 
 function buildDrawSwatches() {
   const box = $("#drawSwatches");
   box.innerHTML = PRESET_COLORS
     .map((c) => `<button type="button" class="swatch" data-color="${c}" style="background:${c}" title="${c}"></button>`)
-    .join("") + `<button type="button" class="swatch" data-color="none" style="background:#090b0f;border-style:dashed" title="wymaż"></button>`;
+    .join("") + `<button type="button" class="swatch" data-color="none" style="background:#090b0f;border-style:dashed" title="erase"></button>`;
   box.querySelectorAll(".swatch").forEach((btn) =>
     btn.addEventListener("click", () => {
       if (btn.dataset.color === "none") {
@@ -685,9 +690,13 @@ $("#viewMode").addEventListener("click", (e) => {
 });
 $("#btnFrameSend").addEventListener("click", () => sendFrame(false));
 $("#btnFrameFill").addEventListener("click", () => fillFrame(drawColor));
-$("#btnFrameClear").addEventListener("click", () => { fillFrame(null); toast("Wzór wyczyszczony"); });
+$("#btnFrameClear").addEventListener("click", () => { fillFrame(null); toast("Pattern cleared"); });
 $("#btnFrameTest").addEventListener("click", testFrame);
 $("#frameLive").addEventListener("change", () => { if ($("#frameLive").checked) sendFrame(true); });
+
+function paintSliders(){document.querySelectorAll('input[type=range]').forEach((el)=>
+  el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%'));}
+document.addEventListener('input',(e)=>{if(e.target.type==='range')paintSliders();});
 
 buildSwatches();
 buildDrawSwatches();
