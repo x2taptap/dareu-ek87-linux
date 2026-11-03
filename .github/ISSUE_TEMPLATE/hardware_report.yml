@@ -1,0 +1,34 @@
+name: Hardware compatibility
+description: Zgłoś inny model lub egzemplarz Dareu
+title: "[hardware] "
+labels: ["hardware"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model i PID
+      placeholder: "Dareu EK87 PRO, 260d:0060"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+  - type: textarea
+    id: info
+    attributes:
+      label: Wynik `dareu-ek87 info`
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: matrix
+    attributes:
+      label: Wynik `dareu-ek87 frame --test` i `dareu-ek87 layout`
+      description: Które klawisze są ciemne lub świecą złym kolorem?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Dodatkowe uwagi

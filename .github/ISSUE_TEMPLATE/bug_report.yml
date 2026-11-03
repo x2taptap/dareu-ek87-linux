@@ -1,0 +1,59 @@
+name: Bug report
+description: Zgłoś problem ze sterownikiem lub panelem
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dzięki za zgłoszenie! Dołącz wynik `dareu-ek87 doctor` i `dareu-ek87 info`.
+  - type: input
+    id: keyboard
+    attributes:
+      label: Model / PID klawiatury
+      placeholder: "EK87 PRO, 260d:0060"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+      placeholder: "1.1.7 (z dareu-ek87 info)"
+  - type: dropdown
+    id: link
+    attributes:
+      label: Połączenie
+      options:
+        - Kabel USB
+        - Odbiornik 2.4 GHz
+        - Inne
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki do odtworzenia
+      placeholder: |
+        1. dareu-ek87 frame --test
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Oczekiwane zachowanie
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logi
+      description: "uname -a, python3 --version, lsusb | grep 260d, dareu-ek87 doctor, dareu-ek87 info"
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Potwierdzenia
+      options:
+        - label: Uruchomiłem `dareu-ek87 doctor`
+        - label: Sprawdziłem `docs/TROUBLESHOOTING.md`
