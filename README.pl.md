@@ -1,4 +1,6 @@
-# dareu-ek87-linux
+# dareu-ek87-linux (PL)
+
+> 🇬🇧 English version: [`README.md`](README.md)
 
 ![status](https://img.shields.io/badge/status-beta-orange)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
