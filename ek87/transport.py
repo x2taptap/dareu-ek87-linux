@@ -155,7 +155,7 @@ class HidrawTransport:
             try:
                 raw = self._recv(REPORT_SIZE + (1 if self.padded else 0))
             except OSError as exc:
-                raise TransportError(f"nie można odczytać odpowiedzi HID: {exc}") from exc
+                raise TransportError(f"cannot read the HID reply: {exc}") from exc
 
             body = raw[1:] if self.padded else raw
             # A reply is valid when its status nibble is 2.
@@ -169,7 +169,7 @@ class HidrawTransport:
                 break
             time.sleep(delay)
 
-        raise TransportError("brak odpowiedzi z klawiatury (timeout)")
+        raise TransportError("no response from the keyboard (timeout)")
 
     def send_only(self, packet: bytes) -> None:
         """Send one feature report without waiting for a reply.
@@ -184,7 +184,7 @@ class HidrawTransport:
             else:
                 self._send(bytearray(b"\x00" + packet))
         except OSError as exc:
-            raise TransportError(f"nie można wysłać pakietu HID: {exc}") from exc
+            raise TransportError(f"cannot send the HID packet: {exc}") from exc
 
     def probe_layout(self, packet: bytes) -> bytes:
         """Try both buffer layouts with a short timeout; keep the working one."""

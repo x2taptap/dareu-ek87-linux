@@ -87,13 +87,13 @@ def build(
     return bytes(buf)
 
 
-FRAME_EFFECT = 18  # StreamingFrame / własny wzór
-# Wiersz EK87 ma 17 diod: 5 bajtów nagłówka + 17*3 RGB = 56 bajtów ładunku,
-# co nadal mieści się w raporcie 64-bajtowym. Cały wiersz w jednym pakiecie
-# pozwala też zaadresować ostatnią kolumnę (16).
-FRAME_CHUNK = 17  # maks. diod LED w jednym pakiecie
+FRAME_EFFECT = 18  # StreamingFrame / custom pattern
+# An EK87 row has 17 LEDs: 5 header bytes + 17*3 RGB = 56 payload bytes,
+# which still fits in a 64-byte report. Sending a whole row in one packet
+# also makes it possible to address the last column (16).
+FRAME_CHUNK = 17  # max. LEDs in one packet
 FRAME_FLAG_NORMAL = 0x01
-FRAME_FLAG_FINAL = 0x81  # 0x80 = ostatni pakiet całej klatki
+FRAME_FLAG_FINAL = 0x81  # 0x80 = last packet of the whole frame
 
 
 def frame_packet(

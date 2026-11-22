@@ -65,10 +65,10 @@ class RegionState:
     @property
     def label(self) -> str:
         if self.id == 4:
-            return "Podświetlenie boczne (sidelight)"
+            return "Side light (sidelight)"
         if self.id in (0, 1):
-            return "Podświetlenie klawiszy (backlight)"
-        return f"Strefa {self.id}"
+            return "Key backlight"
+        return f"Region {self.id}"
 
     def to_dict(self) -> dict:
         return {
@@ -122,7 +122,7 @@ class DareuKeyboard:
                 return cls._open_once(path)
             except DeviceError as exc:
                 last = exc
-                if "brak uprawnień" in str(exc):
+                if "permission" in str(exc).lower():
                     raise
                 if attempt + 1 < attempts:
                     time.sleep(0.15)
@@ -134,8 +134,8 @@ class DareuKeyboard:
         devices = enumerate_devices()
         if not devices:
             raise DeviceError(
-                "nie znaleziono urządzenia Dareu (VID 260d). "
-                "Podłącz klawiaturę lub odbiornik 2.4 GHz."
+                "no Dareu device found (VID 260d). "
+                "Connect the keyboard or the 2.4 GHz receiver."
             )
 
         if path:
@@ -147,9 +147,9 @@ class DareuKeyboard:
                 transport = HidrawTransport(info.path)
             except PermissionError as exc:
                 raise DeviceError(
-                    f"brak uprawnień do {info.path} ({describe_permissions(info.path)}).\n"
-                    "Uruchom instalator: sudo ./install.sh  (doda regułę udev)\n"
-                    f"albo wykonaj jednorazowo: sudo chmod a+rw {info.path}"
+                    f"permission denied for {info.path} ({describe_permissions(info.path)}).\n"
+                    "Run the installer: sudo ./install.sh  (adds the udev rule)\n"
+                    f"or do it once manually: sudo chmod a+rw {info.path}"
                 ) from exc
             except OSError as exc:
                 errors.append(f"{info.path}: {exc}")
@@ -173,7 +173,7 @@ class DareuKeyboard:
                     transport.dongle_hint = True
                 except (TransportError, OSError):
                     transport.close()
-                    errors.append(f"{info.path}: brak odpowiedzi (zajęte?)")
+                    errors.append(f"{info.path}: no response (busy?)")
                     continue
 
             dev = cls(transport, pid=info.product_id, info=info)
@@ -186,10 +186,10 @@ class DareuKeyboard:
             return dev
 
         raise DeviceError(
-            "nie udało się otworzyć żadnego interfejsu HID: "
+            "could not open any HID interface: "
             + "; ".join(errors)
-            + "\nJeśli klawiatura jest bezczynna, naciśnij dowolny klawisz "
-            "(odbiornik 2.4 GHz usypia) i spróbuj ponownie."
+            + "\nIf the keyboard is idle, press any key "
+            "(the 2.4 GHz receiver goes to sleep) and try again."
         )
 
     def close(self) -> None:
@@ -233,7 +233,7 @@ class DareuKeyboard:
                 continue
             if p.is_ack(reply):
                 return reply
-            last = DeviceError(f"urządzenie odrzuciło komendę class={cls} cmd={command:#04x}")
+            last = DeviceError(f"device rejected command class={cls} cmd={command:#04x}")
             if attempt < 2:
                 time.sleep(0.1)
         raise last  # type: ignore[misc]
@@ -281,8 +281,8 @@ class DareuKeyboard:
             active = [e for e in state if e["status"] == 1]
             if not active:
                 raise DeviceError(
-                    "odbiornik 2.4 GHz nie widzi klawiatury – włącz klawiaturę "
-                    "albo podłącz ją kablem USB."
+                    "the 2.4 GHz receiver cannot see the keyboard – turn the keyboard on "
+                    "or connect it with a USB cable."
                 )
             entry = active[0]
             self.target = entry["target_id"]
@@ -517,16 +517,16 @@ class DareuKeyboard:
         """
         state = self.select_region(region)
         if not pixels:
-            raise DeviceError("pusta klatka wzoru")
+            raise DeviceError("empty pattern frame")
         rows = len(pixels)
         cols = len(pixels[0])
         if any(len(row) != cols for row in pixels):
-            raise DeviceError("wszystkie wiersze wzoru muszą mieć tę samą długość")
+            raise DeviceError("all pattern rows must have the same length")
 
         matrix = state.matrix
         if matrix and matrix != (0, 0) and (rows, cols) != matrix:
             raise DeviceError(
-                f"matryca strefy {state.id} ma {matrix[0]}×{matrix[1]}, a wzór ma {rows}×{cols}"
+                f"region {state.id} matrix is {matrix[0]}×{matrix[1]}, but the pattern is {rows}×{cols}"
             )
 
         profile = self.profile if profile is None else profile
@@ -591,14 +591,14 @@ class DareuKeyboard:
 
     def select_region(self, region: int | None) -> RegionState:
         if not self.regions:
-            raise DeviceError("urządzenie nie zgłosiło żadnej strefy LED")
+            raise DeviceError("the device reported no LED regions")
         if region is None:
             return self.regions[0]
         for state in self.regions:
             if state.id == region:
                 return state
         raise DeviceError(
-            f"nie ma strefy {region}; dostępne: " + ", ".join(str(r.id) for r in self.regions)
+            f"region {region} does not exist; available: " + ", ".join(str(r.id) for r in self.regions)
         )
 
 

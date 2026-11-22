@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Instalacja: grupa + reguła udev + polecenie, ikona i wpis w menu.
+# Installation: group + udev rule + command, icon and menu entry.
 #
-#   sudo ./install.sh                 # instalacja / aktualizacja
-#   sudo ./install.sh --uninstall     # deinstalacja
-#   PREFIX=/usr sudo ./install.sh     # inny prefix
+#   sudo ./install.sh                 # install / update
+#   sudo ./install.sh --uninstall     # uninstall
+#   PREFIX=/usr sudo ./install.sh     # custom prefix
 #
 set -euo pipefail
 
@@ -20,11 +20,11 @@ PYTHON="${PYTHON:-python3}"
 
 usage() {
   cat <<EOF
-Użycie: sudo $0 [--uninstall]
+Usage: sudo $0 [--uninstall]
 
-Zmienne środowiskowe:
-  PREFIX   katalog instalacji (domyślnie /usr/local)
-  PYTHON   interpreter Pythona (domyślnie python3)
+Environment variables:
+  PREFIX   installation directory (default /usr/local)
+  PYTHON   Python interpreter (default python3)
 EOF
 }
 
@@ -34,8 +34,8 @@ if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
 fi
 
 if [ "$(id -u)" -ne 0 ]; then
-  echo "Ten instalator wymaga uprawnień roota."
-  echo "Uruchom: sudo $0"
+  echo "This installer requires root privileges."
+  echo "Run: sudo $0"
   exit 1
 fi
 
@@ -46,8 +46,8 @@ if [ "${1:-}" = "--uninstall" ]; then
     udevadm trigger --subsystem-match=hidraw || true
   fi
   command -v update-desktop-database >/dev/null && update-desktop-database "$SHARE_DIR/applications" || true
-  echo "Odinstalowano regułę udev, polecenie, ikonę i wpis w menu."
-  echo "Grupa '$GROUP' (jeśli została utworzona) pozostaje w systemie."
+  echo "Removed the udev rule, command, icon and menu entry."
+  echo "The '$GROUP' group (if created) remains in the system."
   exit 0
 fi
 
@@ -57,37 +57,37 @@ import sys
 raise SystemExit(0 if sys.version_info >= (3, 10) else 1)
 PY
 then
-  echo "Wymagany jest Python 3.10+ (znaleziono: $("$PYTHON" --version 2>&1))."
+  echo "Python 3.10+ is required (found: $("$PYTHON" --version 2>&1))."
   exit 1
 fi
 
-# 1. Grupa, do której należy urządzenie HID.
+# 1. Group that owns the HID device.
 if ! getent group "$GROUP" >/dev/null; then
   groupadd --system "$GROUP"
-  echo "Utworzono grupę systemową '$GROUP'."
+  echo "Created system group '$GROUP'."
 fi
 
-# 2. Dodaj użytkownika, który uruchomił sudo (jeśli to nie root).
+# 2. Add the user who invoked sudo (unless it is root).
 TARGET_USER="${SUDO_USER:-}"
 NEEDS_RELOGIN=0
 if [ -n "$TARGET_USER" ] && [ "$TARGET_USER" != "root" ]; then
   if id -nG "$TARGET_USER" | tr ' ' '\n' | grep -qx "$GROUP"; then
-    echo "Użytkownik $TARGET_USER należy już do grupy '$GROUP'."
+    echo "User $TARGET_USER is already a member of '$GROUP'."
   else
     usermod -aG "$GROUP" "$TARGET_USER"
-    echo "Dodano $TARGET_USER do grupy '$GROUP' (zadziała po ponownym zalogowaniu)."
+    echo "Added $TARGET_USER to '$GROUP' (takes effect after logging in again)."
     NEEDS_RELOGIN=1
   fi
 fi
 
-# 3. Reguła udev.
+# 3. udev rule.
 install -m 0644 "$DIR/udev/99-dareu-ek87.rules" "$RULE"
 if command -v udevadm >/dev/null; then
   udevadm control --reload-rules
   udevadm trigger --subsystem-match=hidraw || true
 fi
 
-# 4. Polecenie, ikona i wpis w menu.
+# 4. Command, icon and menu entry.
 chmod +x "$DIR/bin/dareu-ek87"
 install -d "$BIN_DIR"
 ln -sf "$DIR/bin/dareu-ek87" "$LINK"
@@ -100,7 +100,7 @@ if command -v update-desktop-database >/dev/null; then
   update-desktop-database "$SHARE_DIR/applications" >/dev/null 2>&1 || true
 fi
 
-# 5. Od razu nadaj uprawnienia istniejącym węzłom (bez czekania na replug).
+# 5. Fix permissions on existing nodes right away (no replug needed).
 for node in /dev/hidraw*; do
   [ -e "$node" ] || continue
   dev="$(readlink -f "/sys/class/hidraw/$(basename "$node")/device")"
@@ -111,20 +111,20 @@ for node in /dev/hidraw*; do
 done
 
 echo
-echo "Gotowe."
-echo "  - reguła:    $RULE"
-echo "  - polecenie: $LINK"
+echo "Done."
+echo "  - rule:      $RULE"
+echo "  - command:   $LINK"
 echo "  - panel:     $DESKTOP"
 
 if [ "$NEEDS_RELOGIN" = "1" ]; then
   echo
-  echo "WAŻNE: wyloguj się i zaloguj ponownie, aby zadziałało członkostwo w grupie."
-  echo "Do tego czasu możesz używać: newgrp $GROUP"
+  echo "IMPORTANT: log out and back in for the group membership to take effect."
+  echo "Until then you can use: newgrp $GROUP"
 fi
 
 echo
-echo "Sprawdź połączenie:  dareu-ek87 doctor"
-echo "Panel graficzny:     dareu-ek87 gui"
+echo "Check the connection:  dareu-ek87 doctor"
+echo "Web panel:           dareu-ek87 gui"
 echo
-echo "Uwaga: jeśli urządzenie było podłączone przed instalacją,"
-echo "odłącz i podłącz odbiornik ponownie (albo uruchom ponownie sesję)."
+echo "Note: if the device was connected before installation,"
+echo "unplug and plug the receiver again (or start a new session)."

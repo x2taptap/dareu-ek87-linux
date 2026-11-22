@@ -1,3 +1,3 @@
-# Dareu EK87 PRO (VID 260d) — klawiatura przewodowa i odbiornik 2.4 GHz.
-# Dostęp dla grupy "dareu" oraz (przez uaccess) dla użytkownika aktywnej sesji.
+# Dareu EK87 PRO (VID 260d) — wired keyboard and 2.4 GHz receiver.
+# Access for the "dareu" group and (via uaccess) for the active session user.
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="260d", GROUP="dareu", MODE="0660", TAG+="uaccess"

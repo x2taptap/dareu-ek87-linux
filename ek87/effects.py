@@ -5,41 +5,41 @@ Source: js/lighting.js (TG_LIGHT_EFFECT_INDEX) from the official web driver.
 
 from __future__ import annotations
 
-# id -> (key, English label, Polish label)
-EFFECTS: dict[int, tuple[str, str, str]] = {
-    0: ("Off", "Off", "Wyłączone"),
-    1: ("Static", "Static", "Stały kolor"),
-    2: ("Breathing", "Breathing", "Oddychanie"),
-    3: ("Neon", "Neon", "Neon"),
-    4: ("Reactive", "Reactive", "Reaktywny"),
-    5: ("Wave", "Wave", "Fala"),
-    6: ("Raindrop", "Raindrop", "Krople deszczu"),
-    7: ("Gather", "Gather", "Zbieranie"),
-    8: ("Ripple", "Ripple", "Rozchodzące się fale"),
-    9: ("RunningLight", "Running light", "Biegnące światło"),
-    10: ("Rotate", "Rotate", "Obrót"),
-    11: ("Starlit", "Starlit", "Gwiazdy"),
-    12: ("Heatup", "Heat up", "Nagrzewanie"),
-    13: ("CustomFrame1", "Custom frame 1", "Własna klatka 1"),
-    14: ("CustomFrame2", "Custom frame 2", "Własna klatka 2"),
-    15: ("CustomFrame3", "Custom frame 3", "Własna klatka 3"),
-    16: ("CustomFrame4", "Custom frame 4", "Własna klatka 4"),
-    17: ("CustomFrame5", "Custom frame 5", "Własna klatka 5"),
-    18: ("StreamingFrame", "Streaming frame", "Klatka strumieniowa"),
-    19: ("Lap", "Lap", "Okrążenie"),
-    20: ("RainbowW", "Rainbow wave", "Tęczowa fala"),
-    21: ("LightWave", "Light wave", "Fala światła"),
-    22: ("SteadyStream", "Steady stream", "Strumień"),
-    23: ("StartUp", "Start up", "Start"),
-    24: ("AreaReactive", "Area reactive", "Reaktywny obszar"),
-    25: ("LineReactive", "Line reactive", "Reaktywna linia"),
-    26: ("Waterfall", "Waterfall", "Wodospad"),
-    27: ("Scanning", "Scanning", "Skanowanie"),
-    28: ("Heartbeat", "Heartbeat", "Bicie serca"),
-    29: ("Fluxay", "Fluxay", "Fluxay"),
-    30: ("HeartBreath", "Heart breath", "Oddech serca"),
-    31: ("MoonBreath", "Moon breath", "Oddech księżyca"),
-    32: ("StarBreath", "Star breath", "Oddech gwiazd"),
+# id -> (key, English label)
+EFFECTS: dict[int, tuple[str, str]] = {
+    0: ("Off", "Off"),
+    1: ("Static", "Static"),
+    2: ("Breathing", "Breathing"),
+    3: ("Neon", "Neon"),
+    4: ("Reactive", "Reactive"),
+    5: ("Wave", "Wave"),
+    6: ("Raindrop", "Raindrop"),
+    7: ("Gather", "Gather"),
+    8: ("Ripple", "Ripple"),
+    9: ("RunningLight", "Running light"),
+    10: ("Rotate", "Rotate"),
+    11: ("Starlit", "Starlit"),
+    12: ("Heatup", "Heat up"),
+    13: ("CustomFrame1", "Custom frame 1"),
+    14: ("CustomFrame2", "Custom frame 2"),
+    15: ("CustomFrame3", "Custom frame 3"),
+    16: ("CustomFrame4", "Custom frame 4"),
+    17: ("CustomFrame5", "Custom frame 5"),
+    18: ("StreamingFrame", "Streaming frame"),
+    19: ("Lap", "Lap"),
+    20: ("RainbowW", "Rainbow wave"),
+    21: ("LightWave", "Light wave"),
+    22: ("SteadyStream", "Steady stream"),
+    23: ("StartUp", "Start up"),
+    24: ("AreaReactive", "Area reactive"),
+    25: ("LineReactive", "Line reactive"),
+    26: ("Waterfall", "Waterfall"),
+    27: ("Scanning", "Scanning"),
+    28: ("Heartbeat", "Heartbeat"),
+    29: ("Fluxay", "Fluxay"),
+    30: ("HeartBreath", "Heart breath"),
+    31: ("MoonBreath", "Moon breath"),
+    32: ("StarBreath", "Star breath"),
 }
 
 # Firmware values are 0..255, the official UI shows 1..100 %.
@@ -65,18 +65,11 @@ DIRECTION_BACKWARD = 0x02
 _DIRECTION_ALIASES = {
     "0": DIRECTION_FORWARD,
     "forward": DIRECTION_FORWARD,
-    "do-przodu": DIRECTION_FORWARD,
-    "do przodu": DIRECTION_FORWARD,
-    "przod": DIRECTION_FORWARD,
-    "przód": DIRECTION_FORWARD,
+    "fwd": DIRECTION_FORWARD,
     "1": DIRECTION_BACKWARD,
     "2": DIRECTION_BACKWARD,
     "backward": DIRECTION_BACKWARD,
-    "do-tylu": DIRECTION_BACKWARD,
-    "do tyłu": DIRECTION_BACKWARD,
-    "wstecz": DIRECTION_BACKWARD,
-    "tyl": DIRECTION_BACKWARD,
-    "tył": DIRECTION_BACKWARD,
+    "back": DIRECTION_BACKWARD,
 }
 
 
@@ -103,12 +96,11 @@ def parse_direction(value: str) -> int | None:
     return _DIRECTION_ALIASES.get(key)
 
 
-def effect_name(effect: int, lang: str = "pl") -> str:
+def effect_name(effect: int) -> str:
     row = EFFECTS.get(effect)
     if not row:
         return f"Effect {effect}"
-    key, en, pl = row
-    return pl if lang == "pl" else en
+    return row[1]
 
 
 def effect_key(effect: int) -> str:
@@ -123,11 +115,10 @@ def find_effect(value: str) -> int | None:
         n = int(value)
         return n if n in EFFECTS else None
     low = value.lower().replace("_", "").replace(" ", "")
-    for eff, (key, en, pl) in EFFECTS.items():
+    for eff, (key, name) in EFFECTS.items():
         if low in (
             key.lower(),
-            en.lower().replace(" ", ""),
-            pl.lower().replace(" ", ""),
+            name.lower().replace(" ", ""),
         ):
             return eff
     return None
@@ -148,9 +139,9 @@ def parse_color(text: str) -> tuple[int, int, int]:
     if "," in text:
         parts = [int(p) for p in text.split(",")]
         if len(parts) != 3:
-            raise ValueError("kolor musi mieć 3 składowe R,G,B")
+            raise ValueError("colour must have 3 components: R,G,B")
         rgb = tuple(max(0, min(255, p)) for p in parts)
         return rgb  # type: ignore[return-value]
     if len(text) != 6:
-        raise ValueError("kolor musi być w formacie RRGGBB")
+        raise ValueError("colour must be in RRGGBB format")
     return (int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16))

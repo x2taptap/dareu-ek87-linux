@@ -25,8 +25,8 @@ class EffectsTests(unittest.TestCase):
     def test_find_effect_by_name_and_id(self) -> None:
         self.assertEqual(find_effect("Static"), 1)
         self.assertEqual(find_effect("20"), 20)
-        self.assertEqual(find_effect("tęczowa fala"), 20)
-        self.assertEqual(find_effect("nie-ma-takiego"), None)
+        self.assertEqual(find_effect("rainbow wave"), 20)
+        self.assertEqual(find_effect("no-such-effect"), None)
 
     def test_parse_color(self) -> None:
         self.assertEqual(parse_color("#EA5413"), (234, 84, 19))
@@ -44,7 +44,7 @@ class EffectsTests(unittest.TestCase):
 
     def test_direction_aliases(self) -> None:
         self.assertEqual(parse_direction("forward"), 0)
-        self.assertEqual(parse_direction("do tyłu"), 2)
+        self.assertEqual(parse_direction("backward"), 2)
         self.assertEqual(parse_direction("2"), 2)
         self.assertIsNone(parse_direction("sideways"))
 
