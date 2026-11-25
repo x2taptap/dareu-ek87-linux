@@ -1,28 +1,27 @@
 # Contributor Covenant Code of Conduct
 
-## Nasze zobowiązanie
+## Our pledge
 
-Zobowiązujemy się do tworzenia otwartego i przyjaznego środowiska dla
-wszystkich, niezależnie od doświadczenia, pochodzenia, tożsamości czy
-poglądów.
+We pledge to create an open and welcoming environment for everyone,
+regardless of experience, background, identity or views.
 
-## Oczekiwane zachowania
+## Expected behaviour
 
-- kultura dyskusji i konstruktywna krytyka,
-- szacunek dla różnych perspektyw,
-- przyjmowanie odpowiedzialności za błędy,
-- skupienie na tym, co najlepsze dla projektu.
+- respectful discussion and constructive criticism,
+- respect for different perspectives,
+- taking responsibility for mistakes,
+- focusing on what is best for the project.
 
-## Nieakceptowane zachowania
+## Unacceptable behaviour
 
-- obraźliwe komentarze, ataki personalne, trolling,
-- publikowanie prywatnych danych bez zgody,
-- inne zachowania nieodpowiednie w przestrzeni publicznej.
+- offensive comments, personal attacks, trolling,
+- publishing private data without consent,
+- any other behaviour inappropriate in a public space.
 
-## Egzekwowanie
+## Enforcement
 
-Zgłoszenia naruszeń można kierować prywatnie do maintainera. Wszystkie
-zgłoszenia będą rozpatrywane poufnie.
+Violations can be reported privately to the maintainer. All reports will be
+handled confidentially.
 
-Treść oparta na [Contributor Covenant](https://www.contributor-covenant.org/),
-wersja 2.1.
+Based on the [Contributor Covenant](https://www.contributor-covenant.org/),
+version 2.1.

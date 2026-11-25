@@ -113,7 +113,8 @@ The **Custom pattern** card in `dareu-ek87 gui` offers a keyboard or raw 6×17 g
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Common problems |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | Tests and development |
 
-> Most of `docs/` is currently written in Polish; translations are welcome.
+> Documentation is in English. The Polish overview is available in
+> [`README.pl.md`](README.pl.md).
 
 ## Requirements
 

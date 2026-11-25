@@ -113,7 +113,9 @@ potrafi zresetować odbiornik.
 | [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) | zgodność sprzętowa |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | typowe problemy |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | testy i rozwój |
-| [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | publikacja na GitHub |
+
+> Pełna dokumentacja techniczna jest po angielsku w [`docs/`](docs/); ten plik
+> to polskie wprowadzenie do projektu.
 
 ## Wymagania
 

@@ -1,15 +1,15 @@
-## Co zmienia ten PR?
+## What does this PR change?
 
-<!-- krótki opis -->
+<!-- short description -->
 
-## Jak testowano?
+## How was it tested?
 
 - [ ] `python3 -m unittest discover -s tests -t . -v`
 - [ ] `python3 tests/selftest.py`
-- [ ] test na sprzęcie (model, PID, firmware):
+- [ ] hardware test (model, PID, firmware):
 
 ## Checklist
 
-- [ ] testy dodane/zaktualizowane
-- [ ] docs/CHANGELOG zaktualizowane (jeśli dotyczy)
-- [ ] brak nowych zależności runtime
+- [ ] tests added/updated
+- [ ] `docs/` and `CHANGELOG.md` updated (if applicable)
+- [ ] no new runtime dependencies

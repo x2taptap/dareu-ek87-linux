@@ -1,33 +1,33 @@
-# Zgodność sprzętowa
+# Hardware compatibility
 
-## Potwierdzone
+## Confirmed
 
-| Element | Wartość |
+| Item | Value |
 |---|---|
-| Klawiatura | Dareu EK87 PRO |
-| PID klawiatury | `0x260D:0x0060` (`Model: TK51CF`) |
-| Odbiornik 2.4 GHz | `0x260D:0x0037` (`USB 2.4G Receiver`) |
-| Firmware testowany | 1.1.7 |
-| Protokół | TG / `FwType 0`, 64-bajtowy feature report |
-| Strefy LED | `1` — matryca klawiszy, `6 × 17` |
-| Efekty zgłaszane przez firmware | 22 (w tym StreamingFrame 18) |
+| Keyboard | Dareu EK87 PRO |
+| Keyboard PID | `0x260D:0x0060` (`Model: TK51CF`) |
+| 2.4 GHz receiver | `0x260D:0x0037` (`USB 2.4G Receiver`) |
+| Tested firmware | 1.1.7 |
+| Protocol | TG / `FwType 0`, 64-byte feature report |
+| LED regions | `1` — key matrix, `6 × 17` |
+| Effects reported by firmware | 22 (including StreamingFrame 18) |
 
-Testy na żywo obejmowały: odczyt metadanych, ustawianie efektów, koloru,
-prędkości, jasności, profilu oraz wysyłanie własnej klatki (`LED_FRAME`).
+Live testing covered: reading metadata, setting effects, colour, speed,
+brightness and profile, and sending a custom frame (`LED_FRAME`).
 
-## Prawdopodobnie zgodne
+## Likely compatible
 
-Każda klawiatura Dareu z `FwType 0` i 64-bajtowym raportem może używać tego
-samego protokołu. Baza `ek87/data/products.json` zawiera 185 modeli z
-publicznego katalogu Dareu. Przed użyciem sprawdź PID w `dareu-ek87 info` i
-mapę w `docs/MATRIX.md` — inne modele mogą mieć inną matrycę.
+Any Dareu keyboard with `FwType 0` and a 64-byte report may use the same
+protocol. The `ek87/data/products.json` database contains 185 models from
+Dareu's public catalogue. Before use, check the PID in `dareu-ek87 info` and
+the map in `docs/MATRIX.md` — other models may have a different matrix.
 
-## Ograniczenia
+## Limitations
 
-- Konfiguracja przez odbiornik 2.4 GHz działa, ale odbiornik usypia razem z
-  klawiaturą; przed komendą naciśnij dowolny klawisz.
-- Klatka własnego wzoru jest w RAM klawiatury — po odłączeniu zasilania trzeba
-  ją wysłać ponownie.
-- Nie używamy `LED_CMD_CUSTOM` (8) ani efektów 13–17, bo to nie jest
-  zaimplementowane w publicznym web driverze dla tego modelu.
-- Nie obsługujemy aktualizacji firmware ani zmiany keymap — tylko podświetlenie.
+- Configuration through the 2.4 GHz receiver works, but the receiver sleeps
+  with the keyboard; press any key before sending a command.
+- A custom pattern frame lives in the keyboard's RAM — it must be sent again
+  after a power cycle.
+- `LED_CMD_CUSTOM` (8) and effects 13–17 are not used because they are not
+  implemented in the public web driver for this model.
+- There is no firmware update or keymap support — only backlighting.

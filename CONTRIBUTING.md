@@ -1,11 +1,12 @@
-# Współpraca
+# Contributing
 
-Dzięki za zainteresowanie projektem! Najbardziej przydatne są zgłoszenia ze
-sprzętem: PID, firmware, wynik `dareu-ek87 info` i `dareu-ek87 frame --test`.
+Thanks for your interest in the project! The most useful reports come with
+hardware details: PID, firmware, and the output of `dareu-ek87 info` and
+`dareu-ek87 frame --test`.
 
-## Zgłaszanie błędów
+## Reporting bugs
 
-Użyj szablonu issue. Dołącz:
+Use the issue template. Include:
 
 ```bash
 uname -a
@@ -15,30 +16,30 @@ dareu-ek87 doctor
 dareu-ek87 info
 ```
 
-Nie publikuj numerów seryjnych, jeśli nie chcesz — nie są potrzebne.
+Do not publish serial numbers if you do not want to — they are not needed.
 
-## Pull requesty
+## Pull requests
 
-1. Zrób fork i gałąź (`fix/...`, `feat/...`).
-2. Uruchom testy:
+1. Fork the repository and create a branch (`fix/...`, `feat/...`).
+2. Run the tests:
 
    ```bash
    python3 -m unittest discover -s tests -t . -v
    python3 tests/selftest.py
    ```
 
-3. Dodaj test dla nowej logiki (bez sprzętu, na `tests/fakes.py`).
-4. Zaktualizuj docs/CHANGELOG, jeśli zmiana jest widoczna dla użytkownika.
-5. Opisz w PR, jaki sprzęt był testowany.
+3. Add a test for the new logic (no hardware, using `tests/fakes.py`).
+4. Update `docs/` and `CHANGELOG.md` when the change is user-visible.
+5. Describe in the PR which hardware you tested.
 
-## Zasady
+## Guidelines
 
-- brak zależności runtime poza biblioteką standardową,
-- kod i nazwy po angielsku, komunikaty CLI/GUI po polsku,
+- no runtime dependencies beyond the standard library,
+- code, names, CLI/GUI messages and documentation in English,
 - Conventional Commits,
-- nie commituj `__pycache__`, `.venv`, danych prywatnych.
+- do not commit `__pycache__`, `.venv` or private data.
 
-## Bezpieczeństwo
+## Security
 
-Sterownik zapisuje ustawienia do firmware. Testuj nowe komendy na własnym
-sprzęcie i nie wysyłaj nieznanych komend DFU/reset.
+The driver writes settings to the firmware. Test new commands on your own
+hardware and do not send unknown DFU/reset commands.

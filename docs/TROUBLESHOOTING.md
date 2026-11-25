@@ -1,60 +1,62 @@
-# Rozwiązywanie problemów
+# Troubleshooting
 
-## `Permission denied` przy `/dev/hidrawN`
+## `Permission denied` on `/dev/hidrawN`
 
 ```bash
 ls -l /dev/hidraw*
 sudo ./install.sh
 ```
 
-Po dodaniu do grupy `dareu` wyloguj się i zaloguj ponownie albo użyj:
+After being added to the `dareu` group, log out and back in, or use:
 
 ```bash
 newgrp dareu
 ```
 
-Jeśli używasz systemd-logind, reguła zawiera `TAG+="uaccess"` — zwykle wystarczy
-ponownie podłączyć odbiornik. Regułę można sprawdzić przez:
+If you use systemd-logind, the rule includes `TAG+="uaccess"` — usually
+replugging the receiver is enough. You can inspect the rule with:
 
 ```bash
 udevadm test /sys/class/hidraw/hidraw10
 ```
 
-## `Nie znaleziono klawiatury Dareu`
+## `no Dareu device found`
 
-- `lsusb | grep -i 260d` — powinno być `260d:0037` (odbiornik) lub
-  `260d:0060` (klawiatura po kablu);
+- `lsusb | grep -i 260d` — you should see `260d:0037` (receiver) or
+  `260d:0060` (keyboard over cable);
 - `dareu-ek87 probe`, `dareu-ek87 doctor`;
-- wskaż interfejs ręcznie: `dareu-ek87 --device /dev/hidraw10 info`;
-- **odbiornik 2.4 GHz usypia** — naciśnij dowolny klawisz i spróbuj ponownie.
+- select the interface manually: `dareu-ek87 --device /dev/hidraw10 info`;
+- **the 2.4 GHz receiver sleeps** — press any key and try again.
 
-## `brak odpowiedzi z klawiatury (timeout)`
+## `no response from the keyboard (timeout)`
 
-Firmware po zapisie profilu przez chwilę nie odpowiada. Sterownik ponawia
-komendy automatycznie. Jeśli błąd wraca, odczekaj sekundę lub obudź klawiaturę.
+The firmware stops responding briefly after a profile write. The driver
+retries commands automatically. If the error persists, wait a second or wake
+the keyboard.
 
-## Klawiatura nie reaguje na zmiany
+## The keyboard does not react to changes
 
-- sprawdź jasność: `dareu-ek87 brightness 100`;
-- odśwież stan: `dareu-ek87 info`;
-- po zmianie profilu urządzenie może chwilę zapisywać dane;
-- odłącz i podłącz zasilanie, aby firmware wczytał profil z pamięci.
+- check the brightness: `dareu-ek87 brightness 100`;
+- refresh the state: `dareu-ek87 info`;
+- after a profile change the device may spend a moment saving data;
+- unplug and replug the power so the firmware reloads the profile from
+  storage.
 
-## Własny wzór nie świeci
+## The custom pattern does not light up
 
-- efekt 18 musi być obsługiwany przez strefę (`dareu-ek87 info`);
-- wzór jest RAM-only — po power cycle wyślij go ponownie;
-- sprawdź mapę: `dareu-ek87 layout`, `dareu-ek87 frame --test`;
-- pojedyncze diody: `dareu-ek87 frame --cell R,C=FFFFFF`.
+- effect 18 must be supported by the region (`dareu-ek87 info`);
+- the pattern is RAM-only — send it again after a power cycle;
+- check the map: `dareu-ek87 layout`, `dareu-ek87 frame --test`;
+- individual LEDs: `dareu-ek87 frame --cell R,C=FFFFFF`.
 
-## Panel nie startuje
+## The panel does not start
 
-- port zajęty: `dareu-ek87 gui --port 9000`;
-- brak przeglądarki: `dareu-ek87 gui --no-browser` i otwórz URL ręcznie;
-- dostęp z sieci: `--host 0.0.0.0` tylko w zaufanej sieci (panel nie ma
-  autoryzacji).
+- port already in use: `dareu-ek87 gui --port 9000`;
+- no browser: `dareu-ek87 gui --no-browser` and open the URL manually;
+- network access: `--host 0.0.0.0` only on a trusted network (the panel has
+  no authentication).
 
-## Urządzenie zajęte
+## Device busy
 
-Oficjalne oprogramowanie (Windows w VM, web driver w Chrome) może trzymać
-interfejs HID. Zamknij je i spróbuj ponownie.
+The official software (Windows in a VM, the web driver in Chrome) may hold the
+HID interface. Close it and try again.

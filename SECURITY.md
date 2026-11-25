@@ -1,24 +1,24 @@
-# Polityka bezpieczeństwa
+# Security policy
 
-## Obsługiwane wersje
+## Supported versions
 
-Najnowsze wydanie z gałęzi `main`.
+The latest release from the `main` branch.
 
-## Zgłaszanie
+## Reporting
 
-Jeśli znajdziesz problem bezpieczeństwa (np. możliwość zdalnego sterowania
-panelem WWW, błąd uprawnień udev, nieoczekiwany zapis do firmware), otwórz
-prywatne zgłoszenie przez GitHub Security Advisories albo napisz do
-maintainera. Nie publikuj exploita przed poprawką.
+If you find a security issue (for example, remote control of the web panel, a
+udev permission bug, or an unexpected firmware write), open a private report
+through GitHub Security Advisories or contact the maintainer. Do not publish
+an exploit before a fix is available.
 
-## Zakres
+## Scope
 
-Projekt komunikuje się wyłącznie z lokalnym `/dev/hidraw*` i nie wysyła danych
-do sieci. Panel WWW domyślnie nasłuchuje na `127.0.0.1` i nie ma
-uwierzytelniania — nie wystawiaj go publicznie.
+The project talks only to the local `/dev/hidraw*` and sends no data over the
+network. The web panel listens on `127.0.0.1` by default and has no
+authentication — do not expose it publicly.
 
-## Bezpieczne testowanie
+## Safe testing
 
-- nie wysyłaj komend DFU/reset na nieznanym sprzęcie,
-- rób kopię stanu (`dareu-ek87 --json info`) przed eksperymentami,
-- nie używaj `--host 0.0.0.0` w sieci publicznej.
+- do not send DFU/reset commands to unknown hardware,
+- back up the state (`dareu-ek87 --json info`) before experimenting,
+- do not use `--host 0.0.0.0` on a public network.

@@ -1,13 +1,13 @@
-# Matryca LED EK87 PRO
+# EK87 PRO LED matrix
 
-Sterownik adresuje diody przez `(wiersz, kolumna)` — dokładnie tak, jak robi to
-komenda `LED_FRAME` (`0x04`). Matryca ma **6 × 17** komórek, ale nie wszystkie
-są zajęte: szerokie klawisze i przerwy między grupami klawiszy zostawiają
-dziury. Dlatego nie można malować „klawisz po klawiszu” indeksem.
+The driver addresses LEDs by `(row, column)` — exactly the way the `LED_FRAME`
+command (`0x04`) does. The matrix has **6 × 17** cells, but not all of them are
+occupied: wide keys and gaps between key groups leave holes. That is why you
+cannot paint "key by key" with a linear index.
 
-## Mapa
+## Map
 
-Legenda: `·` = brak diody w tej komórce.
+Legend: `·` = no LED in this cell.
 
 ```
         c0     c1    c2   c3   c4   c5   c6   c7   c8   c9   c10  c11  c12  c13  c14  c15  c16
@@ -19,59 +19,61 @@ r4       LShift Z    X    C    V    B    N    M    ,    .    /    ·    ·    RS
 r5       LCtrl Win   Alt  ·    ·    ·    ·    Space ·    RAlt ·   Fn   Menu RCtrl Left Down Right
 ```
 
-Kluczowe przypadki, które sprawiały najwięcej problemów:
+The cases that caused the most trouble:
 
-| Klawisz | Komórka |
+| Key | Cell |
 |---|---|
-| Esc | `(0, 1)` — kolumna 0 jest pusta |
+| Esc | `(0, 1)` — column 0 is empty |
 | Pause/Break | `(0, 16)` |
-| Enter | `(3, 13)` — dziura w `(3, 12)` |
-| Prawy Shift | `(4, 13)` |
+| Enter | `(3, 13)` — a hole at `(3, 12)` |
+| Right Shift | `(4, 13)` |
 | Up | `(4, 16)` |
-| Spacja | `(5, 7)` — szeroki klawisz, jedna dioda |
+| Space | `(5, 7)` — wide key, a single LED |
 | Menu | `(5, 12)` |
-| Prawy Ctrl | `(5, 13)` |
+| Right Ctrl | `(5, 13)` |
 | Left / Down / Right | `(5, 14)`, `(5, 15)`, `(5, 16)` |
 
-Pełna mapa jest w `ek87/layout.py` (`KEY_CELLS`). Podgląd z terminala:
+The full map lives in `ek87/layout.py` (`KEY_CELLS`). Terminal preview:
 
 ```bash
 dareu-ek87 layout
 dareu-ek87 --json layout
 ```
 
-## Rysowanie
+## Drawing
 
 ```bash
-# cała matryca
+# whole matrix
 dareu-ek87 frame --fill FF0000
 
-# pojedyncze klawisze — po nazwie
+# individual keys — by name
 dareu-ek87 frame --key Esc=FF0000 --key Space=00FF00 --key Enter=0000FF
 
-# surowe komórki
+# raw cells
 dareu-ek87 frame --cell 0,1=FF0000 --cell 3,13=00FF00
 
-# wzór testowy (każdy rząd inny kolor)
+# test pattern (a different colour per row)
 dareu-ek87 frame --test
 ```
 
-W panelu WWW wybierz kartę **„Własny wzór”**. Widok klawiatury korzysta z tej
-samej mapy; widok **Siatka 6×17** pokazuje surowe komórki i jest przydatny do
-diagnostyki.
+In the web panel, select the **Custom pattern** card. The keyboard view uses
+the same map; the **6×17 grid** view shows raw cells and is useful for
+diagnostics.
 
-## Kalibracja innej sztuki / innego PID
+## Calibrating another unit / PID
 
-Mapa została ustalona dla EK87 PRO (PID `0060`, firmware 1.1.7). Inny egzemplarz
-lub inny model z tym samym protokołem może mieć inne dziury. Procedura:
+The map was established for the EK87 PRO (PID `0060`, firmware 1.1.7). Another
+unit or another model with the same protocol may have different holes.
+Procedure:
 
-1. `dareu-ek87 frame --test` — każdy rząd ma inny kolor; zobacz, które klawisze
-   są ciemne i który kolor pojawia się na sąsiednim klawiszu.
-2. `dareu-ek87 frame --cell R,C=FFFFFF` — zapal pojedynczą komórkę, aby
-   sprawdzić, który klawisz faktycznie się świeci.
-3. Popraw `cell` w `ek87/layout.py` i uruchom `python3 -m unittest discover -s tests -t .`.
-4. Zaktualizuj ten dokument.
+1. `dareu-ek87 frame --test` — each row has a different colour; note which
+   keys are dark and which colour appears on the neighbouring key.
+2. `dareu-ek87 frame --cell R,C=FFFFFF` — light a single cell to check which
+   key actually lights up.
+3. Fix `cell` in `ek87/layout.py` and run
+   `python3 -m unittest discover -s tests -t .`.
+4. Update this document.
 
-Przy szerokich klawiszach (Spacja, Enter, Shift) firmware zwykle ma **jedną**
-diodę, mimo że klawisz zajmuje kilka kolumn. Nie należy malować całego zakresu
-na sztywno — trzeba znać dokładną komórkę.
+For wide keys (Space, Enter, Shift) the firmware usually has **one** LED even
+though the key spans several columns. Do not paint the whole range rigidly —
+you need the exact cell.

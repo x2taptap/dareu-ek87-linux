@@ -1,43 +1,43 @@
 # Changelog
 
-Wszystkie istotne zmiany są opisane tutaj. Format oparty na
-[Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie
-[SemVer](https://semver.org/lang/pl/).
+All notable changes are documented here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versioning
+follows [SemVer](https://semver.org/).
 
 ## [1.1.0] — 2026-12-07
 
-### Dodane
+### Added
 
-- panel rysowania własnego wzoru (StreamingFrame, efekt 18),
-- wysyłanie całych wierszy matrycy 6×17 (poprawia ostatnią kolumnę),
-- polecenia `frame --key`, `frame --cell`, `frame --from-json`,
-- `dareu-ek87 layout` z podglądem mapy klawiszy,
-- `--version`, testy `unittest`, CI, dokumentacja `docs/`.
+- custom pattern drawing panel (StreamingFrame, effect 18),
+- sending whole 6×17 matrix rows (fixes the last column),
+- `frame --key`, `frame --cell` and `frame --from-json` commands,
+- `dareu-ek87 layout` with a key map preview,
+- `--version`, `unittest` suites, CI and the `docs/` documentation.
 
-### Poprawione
+### Fixed
 
-- mapowanie matrycy: dziury przy Enter, RShift, Menu/RCtrl/strzałkach
-  oraz przesunięty rząd F1–Pause,
-- ponawianie komend po zapisie profilu,
-- czytelniejsze komunikaty o uśpionym odbiorniku 2.4 GHz.
+- matrix mapping: holes around Enter, RShift, Menu/RCtrl/arrows and the
+  shifted F1–Pause row,
+- command retries after a profile write,
+- clearer messages about the sleeping 2.4 GHz receiver.
 
 ## [1.0.0] — 2026-10-18
 
-### Dodane
+### Added
 
-- sterownik efektów, kolorów, jasności, prędkości i profili,
-- obsługa kabla i odbiornika 2.4 GHz,
-- panel WWW,
-- reguła udev i instalator.
+- effects, colours, brightness, speed and profile driver,
+- cable and 2.4 GHz receiver support,
+- web panel,
+- udev rule and installer.
 
 ## [0.2.0] — 2026-09-18
 
-### Dodane
+### Added
 
-- CLI, GUI, testy na symulatorze.
+- CLI, GUI and simulator tests.
 
 ## [0.1.0] — 2026-08-17
 
-### Dodane
+### Added
 
-- pierwszy szkic protokołu TG i transportu hidraw.
+- first draft of the TG protocol and hidraw transport.

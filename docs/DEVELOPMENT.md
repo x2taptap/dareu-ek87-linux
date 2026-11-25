@@ -1,12 +1,12 @@
-# Rozwój projektu
+# Development
 
-## Wymagania
+## Requirements
 
-- Python 3.10+ (bez zależności runtime),
-- Linux z `/dev/hidraw*`,
-- opcjonalnie: `ruff` i `build` (`pip install -e '.[dev]'`).
+- Python 3.10+ (no runtime dependencies),
+- Linux with `/dev/hidraw*`,
+- optional: `ruff` and `build` (`pip install -e '.[dev]'`).
 
-## Pierwsze uruchomienie
+## First run
 
 ```bash
 git clone <repo> dareu-ek87-linux
@@ -16,31 +16,31 @@ python3 tests/selftest.py
 ./bin/dareu-ek87 --help
 ```
 
-Testy nie wymagają klawiatury — używają `tests/fakes.py`.
+The tests need no keyboard — they use `tests/fakes.py`.
 
-## Struktura testów
+## Test layout
 
-| Plik | Zakres |
+| File | Scope |
 |---|---|
-| `tests/selftest.py` | szybki test dymny całego przepływu |
-| `tests/test_protocol.py` | budowa pakietów, klatki |
-| `tests/test_effects.py` | efektory, kolory, jasność |
-| `tests/test_layout.py` | mapa klawiszy i Matrycy |
-| `tests/test_device.py` | symulowane urządzenie i `send_frame` |
-| `tests/test_cli.py` | parser i pomocnicze funkcje CLI |
+| `tests/selftest.py` | fast smoke test of the whole flow |
+| `tests/test_protocol.py` | packet and frame construction |
+| `tests/test_effects.py` | effects, colours, brightness |
+| `tests/test_layout.py` | key and matrix map |
+| `tests/test_device.py` | simulated device and `send_frame` |
+| `tests/test_cli.py` | parser and CLI helper functions |
 
-## Dodawanie nowego efektu
+## Adding a new effect
 
-1. Dodaj wpis do `EFFECTS` w `ek87/effects.py`.
-2. Zaktualizuj `CUSTOM_COLOR_EFFECTS`, `NO_SPEED_EFFECTS`,
-   `DIRECTION_EFFECTS`, jeśli dotyczy.
-3. Dodaj test w `tests/test_effects.py`.
-4. Sprawdź na sprzęcie: `dareu-ek87 set <nazwa> --color ...`.
-5. Zaktualizuj `docs/PROTOCOL.md`.
+1. Add an entry to `EFFECTS` in `ek87/effects.py`.
+2. Update `CUSTOM_COLOR_EFFECTS`, `NO_SPEED_EFFECTS` and
+   `DIRECTION_EFFECTS` if applicable.
+3. Add a test in `tests/test_effects.py`.
+4. Check on hardware: `dareu-ek87 set <name> --color ...`.
+5. Update `docs/PROTOCOL.md`.
 
-## Mapowanie matrycy
+## Matrix mapping
 
-Mapa jest w `ek87/layout.py`. Po zmianie:
+The map lives in `ek87/layout.py`. After a change:
 
 ```bash
 dareu-ek87 layout
@@ -48,19 +48,19 @@ dareu-ek87 frame --test
 python3 -m unittest discover -s tests -t . -v
 ```
 
-Jeśli masz inny egzemplarz/model, postępuj według `docs/MATRIX.md` i dodaj
-zgłoszenie z PID, firmware i wynikiem `frame --test`.
+If you have a different unit/model, follow `docs/MATRIX.md` and open an issue
+with the PID, firmware and `frame --test` result.
 
-## Styl
+## Style
 
-- `ruff check .` (konfiguracja w `pyproject.toml`),
-- linie do 100 znaków (E501 wyłączone),
-- type hints i `from __future__ import annotations`,
-- komunikaty CLI/GUI po polsku; kod i nazwy po angielsku.
+- `ruff check .` (configuration in `pyproject.toml`),
+- lines up to 100 characters (E501 disabled),
+- type hints and `from __future__ import annotations`,
+- CLI/GUI messages and documentation in English.
 
-## Commity
+## Commits
 
-Konwencja Conventional Commits, np.:
+Conventional Commits, for example:
 
 ```
 feat(cli): add per-key pattern drawing
