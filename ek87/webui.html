@@ -131,8 +131,8 @@
           <option value="random">Random / automatic</option>
         </select></b></label>
         <div class="colorbox">
-          <input type="color" id="color" value="#ea5413">
-          <span class="hex" id="hexLabel">—</span>
+          <input type="color" id="color" value="#ffd400">
+          <span class="hex" id="hexLabel">#FFD400</span>
         </div>
         <div class="swatches" id="swatches"></div>
         <div class="hint" id="colorHint">Colour only applies to colour-capable effects.</div>
@@ -174,8 +174,8 @@
         <button data-view="grid">Grid 6×17</button>
       </div>
       <div class="colorbox">
-        <input type="color" id="drawColor" value="#ff0000">
-        <span class="hex" id="drawHex">#FF0000</span>
+        <input type="color" id="drawColor" value="#ffd400">
+        <span class="hex" id="drawHex">#FFD400</span>
       </div>
     </div>
     <div class="swatches" id="drawSwatches"></div>
@@ -206,11 +206,11 @@ let S = null;
 let regionId = null;
 let busy = false;
 let colorMode = "custom";      // "custom" | "random"
-let desiredColor = "#ea5413";
+let desiredColor = "#ffd400";
 let frame = null;              // 6 x 17 array of "#rrggbb" or null
 let frameDragging = false;
 let frameLiveTimer = null;
-let drawColor = "#ff0000";
+let drawColor = "#ffd400";
 let frameView = "keyboard";
 
 const CUSTOM_COLOR_EFFECTS = new Set([1,2,4,5,6,9,11,19,20,21,22,24,25,27,28]);
