@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 
 from . import __version__, layout
 from . import protocol as p
@@ -383,6 +384,109 @@ def cmd_frame(args) -> int:
     return 0
 
 
+def _blank_frame() -> list[list]:
+    return [[None for _ in range(layout.MATRIX_COLS)] for _ in range(layout.MATRIX_ROWS)]
+
+
+def _parse_cells(specs: list[str]) -> list[tuple[int, int]]:
+    cells: list[tuple[int, int]] = []
+    for spec in specs:
+        try:
+            row_text, col_text = spec.split(",", 1)
+            row, col = int(row_text), int(col_text)
+        except ValueError as exc:
+            raise ValueError(f"invalid cell {spec!r}; use R,C") from exc
+        if not (0 <= row < layout.MATRIX_ROWS and 0 <= col < layout.MATRIX_COLS):
+            raise ValueError(
+                f"cell {row},{col} outside the "
+                f"{layout.MATRIX_ROWS}×{layout.MATRIX_COLS} matrix"
+            )
+        cells.append((row, col))
+    return cells
+
+
+def cmd_test_led(args) -> int:
+    """Light selected matrix cells for hardware diagnostics (effect 18).
+
+    Unlike effects, a custom frame addresses LEDs by raw cell, so it can show
+    whether a key is reachable and whether its colour channels are correct.
+    """
+    try:
+        cells = _parse_cells(args.cell or [])
+        sequence: list[tuple[int, int, int]] = []
+        if args.channels:
+            sequence = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)]
+        elif not args.clear:
+            sequence = [parse_color(args.color)]
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    with _open(args) as kb:
+        if args.profile is not None:
+            kb.set_profile(args.profile)
+        region = kb.select_region(args.region)
+        if not region.to_dict().get("frame_capable"):
+            print(
+                "Note: the firmware does not report the StreamingFrame effect (18); trying anyway.",
+                file=sys.stderr,
+            )
+
+        if args.clear:
+            kb.send_frame(region.id, _blank_frame())
+            print(f"Cleared region {region.id}.")
+            return 0
+
+        if args.scan_row is not None:
+            row = args.scan_row
+            if not 0 <= row < layout.MATRIX_ROWS:
+                print(f"Error: row {row} outside the matrix.", file=sys.stderr)
+                return 2
+            found: dict[str, tuple[int, int]] = {}
+            for col in range(layout.MATRIX_COLS):
+                pixels = _blank_frame()
+                pixels[row][col] = (255, 255, 255)
+                kb.send_frame(region.id, pixels)
+                answer = input(f"cell ({row},{col}) — which key lit? ").strip()
+                if answer:
+                    found[answer] = (row, col)
+            print("\nReported map:")
+            for label, (r, c) in sorted(found.items()):
+                print(f"  {label:10s} -> ({r}, {c})")
+            return 0
+
+        if args.all:
+            cells = [
+                (row, col)
+                for row in range(layout.MATRIX_ROWS)
+                for col in range(layout.MATRIX_COLS)
+            ]
+
+        if not cells:
+            print(
+                "Error: provide --cell R,C (repeatable), --all or --scan-row R.",
+                file=sys.stderr,
+            )
+            return 2
+
+        for rgb in sequence:
+            pixels = _blank_frame()
+            for row, col in cells:
+                pixels[row][col] = rgb
+            packets = kb.send_frame(region.id, pixels)
+            hex_color = "#{:02X}{:02X}{:02X}".format(*rgb)
+            print(f"Lit {len(cells)} cell(s) with {hex_color} ({packets} packets).")
+            if len(sequence) > 1:
+                print(f"  showing {hex_color}; next colour in {args.hold:g}s ...")
+                time.sleep(args.hold)
+
+    print(
+        "Note: the test pattern replaces the current effect and lives in RAM. "
+        "Restore normal lighting with: dareu-ek87 set static --color FFFFFF"
+    )
+    return 0
+
+
 def cmd_layout(args) -> int:
     """Show the LED-matrix mapping used by the drawing panel."""
     data = layout.as_dict()
@@ -551,6 +655,40 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--from-json", metavar="FILE", help="load a 6×17 pattern from a JSON file")
     sp.add_argument("--brightness", type=float, help="brightness 0-100 %%")
     sp.set_defaults(func=cmd_frame)
+
+    sp = sub.add_parser(
+        "test-led",
+        help="light selected LEDs for hardware colour diagnostics",
+    )
+    sp.add_argument("--region", type=int, help="LED region (keys by default)")
+    sp.add_argument(
+        "--cell",
+        action="append",
+        metavar="R,C",
+        help="matrix cell to light (repeatable), e.g. 0,1",
+    )
+    sp.add_argument("--all", action="store_true", help="light every matrix cell")
+    sp.add_argument("--color", metavar="RRGGBB", default="FFFFFF", help="colour (default FFFFFF)")
+    sp.add_argument(
+        "--channels",
+        action="store_true",
+        help="cycle red, green, blue and white to check channel order",
+    )
+    sp.add_argument(
+        "--hold",
+        type=float,
+        default=3.0,
+        help="seconds per colour with --channels (default 3)",
+    )
+    sp.add_argument(
+        "--scan-row",
+        type=int,
+        metavar="R",
+        help="light each cell of row R and ask which key lights up",
+    )
+    sp.add_argument("--clear", action="store_true", help="clear the test pattern")
+    sp.add_argument("--profile", type=int, help="device profile (active by default)")
+    sp.set_defaults(func=cmd_test_led)
 
     sp = sub.add_parser("profile", help="show / switch profile")
     sp.add_argument("value", type=int, nargs="?")

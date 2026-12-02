@@ -25,6 +25,20 @@ class CliTests(unittest.TestCase):
         args = parser.parse_args(["layout"])
         self.assertEqual(args.command, "layout")
 
+    def test_parser_accepts_test_led(self) -> None:
+        parser = build_parser()
+        args = parser.parse_args(
+            ["test-led", "--cell", "0,1", "--color", "FF0000", "--channels"]
+        )
+        self.assertEqual(args.cell, ["0,1"])
+        self.assertEqual(args.color, "FF0000")
+        self.assertTrue(args.channels)
+
+    def test_parser_accepts_test_led_scan(self) -> None:
+        parser = build_parser()
+        args = parser.parse_args(["test-led", "--scan-row", "0"])
+        self.assertEqual(args.scan_row, 0)
+
     def test_layout_command_json(self) -> None:
         parser = build_parser()
         args = parser.parse_args(["--json", "layout"])

@@ -49,6 +49,31 @@ the keyboard.
 - check the map: `dareu-ek87 layout`, `dareu-ek87 frame --test`;
 - individual LEDs: `dareu-ek87 frame --cell R,C=FFFFFF`.
 
+## One key shows a different colour
+
+If a single key (for example Esc) ignores the colour used by an effect or shows
+a different hue, check whether the cell is addressable and whether its colour
+channels are correct. The diagnostic uses a custom frame (effect 18), which
+addresses LEDs by raw matrix cell:
+
+```bash
+# light one cell with red, green, blue and white, three seconds each
+dareu-ek87 test-led --cell 0,0 --channels --hold 3
+dareu-ek87 test-led --cell 0,1 --channels --hold 3
+
+# scan row 0 and record which key lights up for each cell
+dareu-ek87 test-led --scan-row 0
+
+# clear the pattern and restore normal lighting
+dareu-ek87 test-led --clear
+dareu-ek87 set static --color FFFFFF
+```
+
+Check these cells first: `(0,0)` and `(0,1)`. If only `(0,1)` lights Esc but
+`(0,0)` lights nothing, column 0 is a hole. If red lights green (or vice
+versa), that cell uses a different channel order. Report the result with your
+keyboard PID and firmware so the map can be corrected.
+
 ## The panel does not start
 
 - port already in use: `dareu-ek87 gui --port 9000`;
