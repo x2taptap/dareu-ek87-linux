@@ -11,7 +11,7 @@ Legend: `·` = no LED in this cell.
 
 ```
         c0     c1    c2   c3   c4   c5   c6   c7   c8   c9   c10  c11  c12  c13  c14  c15  c16
-r0       ·     Esc   F1   F2   F3   F4   F5   F6   F7   F8   F9   F10  F11  F12  PrtSc ScrLk Pause
+r0       Esc   ·     F1   F2   F3   F4   F5   F6   F7   F8   F9   F10  F11  F12  PrtSc ScrLk Pause
 r1       `     1     2    3    4    5    6    7    8    9    0    -    =    Bksp Ins  Home PgUp
 r2       Tab   Q     W    E    R    T    Y    U    I    O    P    [    ]    \    Del  End  PgDn
 r3       Caps  A     S    D    F    G    H    J    K    L    ;    '    ·    Enter ·   ·    ·
@@ -23,7 +23,7 @@ The cases that caused the most trouble:
 
 | Key | Cell |
 |---|---|
-| Esc | `(0, 1)` — column 0 is empty |
+| Esc | `(0, 0)` — column 1 is empty |
 | Pause/Break | `(0, 16)` |
 | Enter | `(3, 13)` — a hole at `(3, 12)` |
 | Right Shift | `(4, 13)` |

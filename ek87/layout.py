@@ -29,9 +29,9 @@ def _letters(text: str, start: int) -> list[Key]:
 
 
 ROWS: tuple[tuple[Key, ...], ...] = (
-    # row 0 – function row (16 keys, hole at column 0)
+    # row 0 – function row (16 keys, hole at column 1 between Esc and F1)
     tuple(
-        [Key("Esc", 1)]
+        [Key("Esc", 0)]
         + [Key(f"F{i}", i + 1) for i in range(1, 13)]
         + [Key("PrtSc", 14, gap=0.5), Key("ScrLk", 15), Key("Pause", 16)]
     ),

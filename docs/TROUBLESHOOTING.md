@@ -69,10 +69,25 @@ dareu-ek87 test-led --clear
 dareu-ek87 set static --color FFFFFF
 ```
 
-Check these cells first: `(0,0)` and `(0,1)`. If only `(0,1)` lights Esc but
-`(0,0)` lights nothing, column 0 is a hole. If red lights green (or vice
-versa), that cell uses a different channel order. Report the result with your
-keyboard PID and firmware so the map can be corrected.
+Check these cells first: `(0,0)` is Esc and `(0,1)` is a hole. If Esc ignores a
+colour, test at full brightness:
+
+```bash
+dareu-ek87 test-led --cell 0,0 --color FF0000 --brightness 100
+dareu-ek87 test-led --cell 0,0 --color 00FF00 --brightness 100
+dareu-ek87 test-led --cell 0,0 --color 0000FF --brightness 100
+dareu-ek87 test-led --cell 0,0 --color FFFFFF --brightness 100
+```
+
+- red lights green (or another channel appears swapped): that cell uses a
+  different channel order;
+- one channel never lights while the others work (for example red is always
+  off and white looks cyan): the LED die for that channel is faulty — the
+  driver cannot compensate for a dead channel;
+- nothing lights for any colour: the cell is a hole or the LED is dead.
+
+Report the result with your keyboard PID and firmware so the map can be
+corrected.
 
 ## The panel does not start
 

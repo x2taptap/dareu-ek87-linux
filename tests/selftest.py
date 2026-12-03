@@ -62,7 +62,7 @@ def main() -> int:
         "unique matrix cells",
     )
     for label, expected in (
-        ("Esc", (0, 1)),
+        ("Esc", (0, 0)),
         ("Pause", (0, 16)),
         ("Enter", (3, 13)),
         ("RShift", (4, 13)),
@@ -82,12 +82,13 @@ def main() -> int:
     check(
         len(test_pixels) == 6
         and all(len(row) == 17 for row in test_pixels)
-        and test_pixels[0][0] == (0, 0, 0)
-        and test_pixels[0][1] != (0, 0, 0),
+        and test_pixels[0][0] != (0, 0, 0)
+        and test_pixels[0][1] == (0, 0, 0),
         "test pattern",
     )
     check(
-        test_pixels[3][12] == (0, 0, 0)
+        test_pixels[0][1] == (0, 0, 0)
+        and test_pixels[3][12] == (0, 0, 0)
         and test_pixels[3][13] != (0, 0, 0)
         and test_pixels[4][11] == (0, 0, 0)
         and test_pixels[4][13] != (0, 0, 0),

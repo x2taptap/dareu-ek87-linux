@@ -432,6 +432,9 @@ def cmd_test_led(args) -> int:
                 file=sys.stderr,
             )
 
+        if args.brightness is not None:
+            kb.set_brightness(region.id, percent_to_raw(args.brightness))
+
         if args.clear:
             kb.send_frame(region.id, _blank_frame())
             print(f"Cleared region {region.id}.")
@@ -687,6 +690,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="light each cell of row R and ask which key lights up",
     )
     sp.add_argument("--clear", action="store_true", help="clear the test pattern")
+    sp.add_argument("--brightness", type=float, help="brightness 0-100 %%")
     sp.add_argument("--profile", type=int, help="device profile (active by default)")
     sp.set_defaults(func=cmd_test_led)
 

@@ -17,7 +17,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_known_problem_keys(self) -> None:
         expected = {
-            "Esc": (0, 1),
+            "Esc": (0, 0),
             "Pause": (0, 16),
             "Enter": (3, 13),
             "RShift": (4, 13),
