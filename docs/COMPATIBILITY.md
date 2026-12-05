@@ -22,6 +22,14 @@ protocol. The `ek87/data/products.json` database contains 185 models from
 Dareu's public catalogue. Before use, check the PID in `dareu-ek87 info` and
 the map in `docs/MATRIX.md` — other models may have a different matrix.
 
+## Known hardware defects
+
+- **Esc LED red channel on some units.** On at least one EK87 PRO the red
+  channel of the Esc LED (matrix cell `0,0`) is dead: pure red lights nothing,
+  white appears cyan, while green and blue work normally. This is a fault in
+  the LED itself, not a driver bug — static colours that contain red will look
+  wrong on that key. `test-led --cell 0,0 --channels` reproduces it.
+
 ## Limitations
 
 - Configuration through the 2.4 GHz receiver works, but the receiver sleeps
