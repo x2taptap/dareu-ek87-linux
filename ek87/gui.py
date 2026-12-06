@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import socket
 import threading
 import webbrowser
 from http import HTTPStatus
@@ -189,13 +188,7 @@ def serve(host: str = "127.0.0.1", port: int = 8777, open_browser: bool = True) 
             "change your lighting. Use only on a trusted network."
         )
     app = App()
-
-    class ReuseAddrServer(ThreadingHTTPServer):
-        def server_bind(self):
-            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            super().server_bind()
-
-    httpd = ReuseAddrServer((host, port), make_handler(app))
+    httpd = ThreadingHTTPServer((host, port), make_handler(app))
     url = f"http://{host}:{port}/"
     print(f"Dareu EK87 PRO – lighting panel: {url}")
     print("Press Ctrl+C to stop.")
