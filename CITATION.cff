@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Jeśli używasz tego sterownika w pracy naukowej lub artykule, zacytuj repozytorium."
+title: "dareu-ek87-linux"
+abstract: "Linux driver and web panel for the Dareu EK87 PRO RGB keyboard."
+authors:
+  - family-names: "ueer"
+    alias: "ueer"
+version: "1.1.0"
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/ueer/dareu-ek87-linux"
+keywords:
+  - dareu
+  - ek87
+  - rgb
+  - keyboard
+  - hidraw
+  - linux
