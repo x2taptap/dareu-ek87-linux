@@ -91,9 +91,13 @@ corrected.
 
 ## The panel does not start
 
-- port already in use: `dareu-ek87 gui --port 9000`;
-- no browser: `dareu-ek87 gui --no-browser` and open the URL manually;
-- network access: `--host 0.0.0.0` only on a trusted network (the panel has
+- The panel is single-instance: launching it again from the desktop icon opens
+  the already running panel instead of failing with `Address already in use`.
+- Stop the panel with the **Stop panel** button in the header (or `Ctrl+C` in a
+  terminal) so the next launch starts a fresh instance.
+- If a different program occupies the port: `dareu-ek87 gui --port 9000`.
+- No browser: `dareu-ek87 gui --no-browser` and open the URL manually.
+- Network access: `--host 0.0.0.0` only on a trusted network (the panel has
   no authentication).
 
 ## Device busy

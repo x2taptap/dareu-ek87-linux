@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import os
 import threading
+import urllib.error
+import urllib.request
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -23,6 +25,7 @@ class App:
     def __init__(self) -> None:
         self._kb: DareuKeyboard | None = None
         self.lock = threading.RLock()
+        self.shutdown = None
 
     def keyboard(self) -> DareuKeyboard:
         if self._kb is None:
@@ -171,6 +174,10 @@ def make_handler(app: App):
                 elif path == "/api/reconnect":
                     app.drop()
                     self._json(HTTPStatus.OK, app.snapshot())
+                elif path == "/api/quit":
+                    self._json(HTTPStatus.OK, {"ok": True})
+                    if app.shutdown is not None:
+                        threading.Thread(target=app.shutdown, daemon=True).start()
                 else:
                     self._json(HTTPStatus.NOT_FOUND, {"error": "not found"})
             except (DeviceError, OSError) as exc:
@@ -181,15 +188,45 @@ def make_handler(app: App):
     return Handler
 
 
+def _display_host(host: str) -> str:
+    return "127.0.0.1" if host in ("0.0.0.0", "::", "localhost") else host
+
+
+def _panel_running(url: str, timeout: float = 0.4) -> bool:
+    """Whether ``url`` already serves this panel (a previous instance)."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            body = response.read(8192)
+    except (OSError, urllib.error.URLError):
+        return False
+    return b"Dareu EK87" in body
+
+
 def serve(host: str = "127.0.0.1", port: int = 8777, open_browser: bool = True) -> int:
     if host not in ("127.0.0.1", "localhost", "::1"):
         print(
             "WARNING: the panel is listening beyond localhost — anyone on the network can "
             "change your lighting. Use only on a trusted network."
         )
+    url = f"http://{_display_host(host)}:{port}/"
+
+    # Launching again from the desktop icon must not fail: if the previous
+    # instance is still listening, just open its page instead of binding.
+    if _panel_running(url):
+        print(f"Dareu EK87 PRO – panel is already running: {url}")
+        if open_browser:
+            webbrowser.open(url)
+        return 0
+
     app = App()
-    httpd = ThreadingHTTPServer((host, port), make_handler(app))
-    url = f"http://{host}:{port}/"
+    try:
+        httpd = ThreadingHTTPServer((host, port), make_handler(app))
+    except OSError as exc:
+        print(f"Error: cannot listen on {host}:{port} ({exc}).")
+        print(f"If another program uses the port, try: dareu-ek87 gui --port {port + 1}")
+        return 1
+
+    app.shutdown = httpd.shutdown
     print(f"Dareu EK87 PRO – lighting panel: {url}")
     print("Press Ctrl+C to stop.")
     if open_browser:

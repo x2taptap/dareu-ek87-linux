@@ -111,6 +111,7 @@
   <h1>Dareu EK87 PRO<small>Lighting panel for Linux</small></h1>
   <div class="spacer"></div>
   <button class="action" id="btnReconnect" title="Reconnect to the device">Reconnect</button>
+  <button class="action danger" id="btnQuit" title="Stop the local panel">Stop panel</button>
 </header>
 
 <main>
@@ -449,6 +450,14 @@ $("#btnRefresh").addEventListener("click", () => load());
 $("#btnReconnect").addEventListener("click", async () => {
   try { S = await api("/api/reconnect", {}); render(); toast("Reconnected"); }
   catch (e) { showError(e.message); toast(e.message, true); }
+});
+$("#btnQuit").addEventListener("click", async () => {
+  if (!confirm("Stop the local lighting panel?")) return;
+  try { await api("/api/quit", {}); } catch (e) {}
+  document.body.innerHTML =
+    '<main><div class="card"><h2>Panel stopped</h2>' +
+    '<p>You can close this tab. Start it again from the menu or with ' +
+    '<code>dareu-ek87 gui</code>.</p></div></main>';
 });
 
 async function load() {
