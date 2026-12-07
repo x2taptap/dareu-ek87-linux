@@ -41,8 +41,10 @@ fi
 
 if [ "${1:-}" = "--uninstall" ]; then
   rm -f "$RULE" "$LINK" "$DESKTOP" "$ICON"
-  udevadm control --reload-rules || true
-  udevadm trigger --subsystem-match=hidraw || true
+  if command -v udevadm >/dev/null; then
+    udevadm control --reload-rules || true
+    udevadm trigger --subsystem-match=hidraw || true
+  fi
   command -v update-desktop-database >/dev/null && update-desktop-database "$SHARE_DIR/applications" || true
   echo "Odinstalowano regułę udev, polecenie, ikonę i wpis w menu."
   echo "Grupa '$GROUP' (jeśli została utworzona) pozostaje w systemie."
@@ -80,8 +82,10 @@ fi
 
 # 3. Reguła udev.
 install -m 0644 "$DIR/udev/99-dareu-ek87.rules" "$RULE"
-udevadm control --reload-rules
-udevadm trigger --subsystem-match=hidraw || true
+if command -v udevadm >/dev/null; then
+  udevadm control --reload-rules
+  udevadm trigger --subsystem-match=hidraw || true
+fi
 
 # 4. Polecenie, ikona i wpis w menu.
 chmod +x "$DIR/bin/dareu-ek87"
